@@ -16,6 +16,22 @@ cp -R "${ROOT_DIR}/js" "${OUT_DIR}/js"
 cp -R "${ROOT_DIR}/assets" "${OUT_DIR}/assets"
 touch "${OUT_DIR}/.nojekyll"
 
+# Stamp build-unique cache-busting query versions on local CSS/JS references
+ASSET_VER="$(git -C "${ROOT_DIR}" rev-parse --short HEAD 2>/dev/null || date +%s)"
+python3 - "${OUT_DIR}" "${ASSET_VER}" <<'PY'
+import pathlib, re, sys
+
+out_dir = pathlib.Path(sys.argv[1])
+asset_ver = sys.argv[2]
+pattern = re.compile(r'((?:href|src)=["\']\./(?:css|js)/[^"\'?]+)(?:\?[^"\']*)?(["\'])')
+
+for name in ("index.html", "portfolio.html"):
+    html_file = out_dir / name
+    text = html_file.read_text(encoding="utf-8")
+    updated = pattern.sub(rf'\1?v={asset_ver}\2', text)
+    html_file.write_text(updated, encoding="utf-8")
+PY
+
 # Remove OS metadata files if present
 find "${OUT_DIR}" -name ".DS_Store" -delete
 
@@ -49,7 +65,7 @@ missing = []
 for target in targets:
     text = target.read_text(encoding="utf-8")
     for match in re.findall(r"""['"](\./[^'"]+)['"]""", text):
-        rel = match[2:]
+        rel = match[2:].split('?', 1)[0]
         if not (out_dir / rel).exists():
             missing.append(f"{target.name} -> {match}")
 
