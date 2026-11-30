@@ -217,19 +217,22 @@ function renderSkills(gridEl, filterEl, inspectorEl) {
 
     if (!filteredItems.length) return;
 
-    const card = document.createElement('section');
-    card.className = 'skill-group';
-    card.setAttribute('aria-label', `${groupObj.group} skills`);
+    const band = document.createElement('section');
+    band.className = 'skill-band';
+    band.setAttribute('aria-label', `${groupObj.group} skills`);
 
-    const head = document.createElement('div');
-    head.className = 'skill-group__head';
-    head.innerHTML = `
-      <span class="mono-label mono-label--blue">${groupObj.index} // ${groupObj.group}</span>
-      <span class="mono-micro">${String(filteredItems.length).padStart(2, '0')}</span>
+    const meta = document.createElement('div');
+    meta.className = 'skill-band__meta';
+    meta.innerHTML = `
+      <div>
+        <span class="mono-micro mono-micro--blue">IDX.${groupObj.index}</span>
+        <h3 class="skill-band__title">${groupObj.group}</h3>
+      </div>
+      <span class="mono-micro">${String(filteredItems.length).padStart(2, '0')} ENTRIES</span>
     `;
 
     const list = document.createElement('div');
-    list.className = 'skill-group__items';
+    list.className = 'skill-band__grid';
 
     filteredItems.forEach((item) => {
       const isSelected = selectedSkill.name === item.name && selectedSkill.group === groupObj.group;
@@ -257,8 +260,8 @@ function renderSkills(gridEl, filterEl, inspectorEl) {
       list.appendChild(btn);
     });
 
-    card.append(head, list);
-    gridEl.appendChild(card);
+    band.append(meta, list);
+    gridEl.appendChild(band);
   });
 
   renderSkillInspector(inspectorEl);

@@ -1,6 +1,6 @@
 /* ==========================================================================
    PRANJAL® — FIELD NOTES / ENGINEERING JOURNAL
-   Technical Journal Visual System
+   UI Redesign: Architect's Sketchbook · Engineering Notebook · Publication
    ========================================================================== */
 
 :root {
@@ -8,24 +8,24 @@
   --bg-paper-alt: #E8E4DB;
   --bg-sheet: #F8F6F0;
   --bg-charcoal: #222222;
-  --bg-charcoal-deep: #191918;
+  --bg-charcoal-deep: #181817;
 
   --ink: #171717;
-  --ink-secondary: #4A4843;
-  --ink-muted: #6A6760;
+  --ink-secondary: #484640;
+  --ink-muted: #68655E;
   --muted: #92908A;
 
   --signal-red: #D52B27;
   --blueprint-blue: #244D86;
-  --blueprint-soft: rgba(36, 77, 134, 0.08);
-  --red-soft: rgba(213, 43, 39, 0.08);
+  --blueprint-tint: rgba(36, 77, 134, 0.065);
+  --red-tint: rgba(213, 43, 39, 0.075);
 
   --border-ink: #171717;
-  --border-rule: #CFCAC0;
-  --border-dark: #383835;
+  --border-rule: #CFC9BE;
+  --border-dark: #383834;
 
   --font-display: 'Archivo Black', 'Arial Black', system-ui, sans-serif;
-  --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-body: 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-hand: 'Caveat', cursive;
 
@@ -60,10 +60,10 @@ body {
   margin: 0;
   font-family: var(--font-body);
   font-size: 1rem;
-  line-height: 1.6;
+  line-height: 1.62;
   color: var(--ink);
   background-color: var(--bg-paper);
-  /* Subtle dual-layer graph paper background */
+  /* Dual-layer blueprint + graph paper grid */
   background-image:
     linear-gradient(to right, rgba(36, 77, 134, 0.045) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(36, 77, 134, 0.045) 1px, transparent 1px),
@@ -73,15 +73,15 @@ body {
   overflow-x: clip;
 }
 
-/* Subtle paper grain overlay */
+/* Tactile paper grain */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 1400;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 img,
@@ -130,7 +130,7 @@ a {
   padding-inline: var(--gutter);
 }
 
-/* Typography & Editorial Annotation Primitives */
+/* ==================== TYPOGRAPHY & TECHNICAL LABELS ==================== */
 .mono-label {
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -165,13 +165,14 @@ a {
 }
 
 .section-block--charcoal .mono-micro,
-.case-file--dataviz .mono-micro {
+.case-file--dataviz .mono-micro,
+.case-file--featured-dark .mono-micro {
   color: var(--muted);
 }
 
 .hand-note {
   font-family: var(--font-hand);
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   font-weight: 700;
   line-height: 1.15;
   color: var(--ink-secondary);
@@ -192,7 +193,7 @@ a {
 .section-display {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.65rem, 3.6vw, 2.95rem);
+  font-size: clamp(1.65rem, 3.6vw, 2.9rem);
   line-height: 1.04;
   letter-spacing: -0.02em;
   color: var(--ink);
@@ -200,27 +201,27 @@ a {
 }
 
 .section-display--compact {
-  font-size: clamp(1.5rem, 2.8vw, 2.35rem);
+  font-size: clamp(1.5rem, 2.8vw, 2.3rem);
 }
 
 .section-subtitle {
   margin: 10px 0 0;
-  font-size: 1.05rem;
+  font-size: 1.04rem;
   color: var(--ink-secondary);
-  max-width: 60ch;
+  max-width: 58ch;
 }
 
 .lead-copy {
   margin: 0;
   font-size: clamp(1rem, 1.25vw, 1.125rem);
-  line-height: 1.65;
+  line-height: 1.68;
   color: var(--ink);
 }
 
 .body-copy {
   margin: 0;
   font-size: 0.96rem;
-  line-height: 1.65;
+  line-height: 1.68;
   color: var(--ink-secondary);
 }
 
@@ -264,6 +265,30 @@ a {
   flex-shrink: 0;
 }
 
+/* Registration Frame Utility */
+.reg-frame {
+  position: relative;
+}
+
+.reg-mark {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1;
+  color: var(--blueprint-blue);
+  pointer-events: none;
+  user-select: none;
+}
+
+.reg-frame--dark .reg-mark {
+  color: var(--muted);
+}
+
+.reg-mark--tl { top: -11px; left: -6px; }
+.reg-mark--tr { top: -11px; right: -6px; }
+.reg-mark--bl { bottom: -11px; left: -6px; }
+.reg-mark--br { bottom: -11px; right: -6px; }
+
 /* Buttons */
 .btn {
   display: inline-flex;
@@ -273,7 +298,7 @@ a {
   min-height: 44px;
   padding: 10px 18px;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 500;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -336,7 +361,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 600;
-  background: rgba(242, 239, 232, 0.94);
+  background: rgba(242, 239, 232, 0.95);
   backdrop-filter: blur(8px);
   border-bottom: 1.5px solid var(--border-ink);
 }
@@ -541,10 +566,10 @@ a {
   gap: 6px;
 }
 
-/* ==================== HERO: JOURNAL COVER ==================== */
+/* ==================== HERO: ENGINEERING JOURNAL COVER ==================== */
 .hero-section {
   padding-top: 20px;
-  padding-bottom: 60px;
+  padding-bottom: 64px;
   border-bottom: 1.5px solid var(--border-ink);
 }
 
@@ -554,8 +579,8 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-bottom: 14px;
-  margin-bottom: 28px;
+  padding-bottom: 12px;
+  margin-bottom: 24px;
   border-bottom: 1px solid var(--border-rule);
 }
 
@@ -569,9 +594,59 @@ a {
   color: var(--ink);
 }
 
+.journal-masthead {
+  padding: 26px 28px 28px;
+  border: 1px solid var(--border-rule);
+  background: rgba(248, 246, 240, 0.55);
+}
+
+.masthead-top-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.masthead-display-wrap {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.hero-display {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 9.6vw, 7.6rem);
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.masthead-stamp {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--blueprint-blue);
+  background: var(--blueprint-tint);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--blueprint-blue);
+  transform: rotate(-2deg);
+  flex-shrink: 0;
+}
+
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.96fr);
+  grid-template-columns: minmax(0, 1.12fr) minmax(320px, 1fr);
   gap: 44px;
   align-items: start;
 }
@@ -579,38 +654,16 @@ a {
 .hero-cover-copy {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
   min-width: 0;
-}
-
-.hero-kicker-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
-}
-
-.hero-display {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(2.7rem, 8.6vw, 6.9rem);
-  line-height: 0.9;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-}
-
-.hero-tagline-row {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
 }
 
 .hero-tagline {
   margin: 0;
-  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-size: clamp(1.3rem, 2.25vw, 1.85rem);
   font-weight: 600;
   letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 .hero-tagline em {
@@ -618,16 +671,25 @@ a {
   color: var(--signal-red);
 }
 
-.hand-underline {
-  width: 210px;
-  height: 12px;
+.circled-phrase {
+  position: relative;
+  display: inline-block;
+  padding-inline: 8px;
+}
+
+.hand-circle-svg {
+  position: absolute;
+  inset: -8px -10px -10px -8px;
+  width: calc(100% + 18px);
+  height: calc(100% + 18px);
+  pointer-events: none;
 }
 
 .hero-intro {
   margin: 0;
-  max-width: 60ch;
+  max-width: 58ch;
   font-size: 1.03rem;
-  line-height: 1.65;
+  line-height: 1.68;
   color: var(--ink-secondary);
 }
 
@@ -638,7 +700,7 @@ a {
 }
 
 .interest-index {
-  margin-top: 8px;
+  margin-top: 6px;
   padding-top: 16px;
   border-top: 1px dashed var(--border-ink);
   display: flex;
@@ -646,13 +708,15 @@ a {
   gap: 10px;
 }
 
-.interest-index__label {
-  color: var(--blueprint-blue);
+.interest-index__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .interest-index__list {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   list-style: none;
   margin: 0;
@@ -660,34 +724,61 @@ a {
 }
 
 .interest-chip {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  padding: 5px 10px;
-  background: var(--bg-paper-alt);
+  gap: 8px;
+  padding: 7px 10px;
+  background: var(--bg-paper);
   border: 1px solid var(--border-rule);
   font-family: var(--font-mono);
   font-size: 0.7rem;
   text-decoration: none;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+}
+
+.interest-chip span {
+  color: var(--signal-red);
+  font-weight: 600;
 }
 
 .interest-chip:hover {
   border-color: var(--blueprint-blue);
   background: var(--bg-sheet);
   color: var(--blueprint-blue);
+  transform: translateX(2px);
 }
 
-/* Technical Collage Panel */
+/* Layered Engineering Collage */
 .journal-collage {
   position: relative;
   background: var(--bg-charcoal);
   color: var(--bg-paper);
   border: 1.5px solid var(--border-ink);
-  box-shadow: 6px 6px 0 var(--bg-paper-alt), 6px 6px 0 1.5px var(--ink);
+  box-shadow: 8px 8px 0 var(--bg-paper-alt), 8px 8px 0 1.5px var(--ink);
   padding: 18px;
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+.collage-tape {
+  position: absolute;
+  top: -10px;
+  width: 56px;
+  height: 18px;
+  background: rgba(232, 228, 219, 0.85);
+  border: 1px solid var(--border-rule);
+  pointer-events: none;
+}
+
+.collage-tape--tl {
+  left: 22px;
+  transform: rotate(-6deg);
+}
+
+.collage-tape--tr {
+  right: 22px;
+  transform: rotate(5deg);
 }
 
 .collage-reg-bar {
@@ -773,7 +864,7 @@ a {
 
 /* ==================== SECTION CHROME ==================== */
 .section-block {
-  padding-block: 76px;
+  padding-block: 78px;
   border-bottom: 1.5px solid var(--border-ink);
 }
 
@@ -821,7 +912,7 @@ a {
   background: var(--signal-red);
 }
 
-/* ==================== PROJECTS ARCHIVE (VARIED EDITORIAL LAYOUT) ==================== */
+/* ==================== PROJECTS ARCHIVE (6 DISTINCT TREATMENTS) ==================== */
 .projects-header {
   display: flex;
   flex-wrap: wrap;
@@ -829,6 +920,18 @@ a {
   justify-content: space-between;
   gap: 20px;
   margin-bottom: 24px;
+}
+
+.projects-annotation {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hand-arrow-svg {
+  width: 56px;
+  height: 26px;
+  flex-shrink: 0;
 }
 
 .filter-bar {
@@ -863,11 +966,11 @@ a {
 .case-files-archive {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 24px;
+  gap: 26px;
 }
 
-/* Base Case File Card */
 .case-file {
+  position: relative;
   grid-column: span 12;
   border: 1.5px solid var(--border-ink);
   background: var(--bg-sheet);
@@ -882,35 +985,76 @@ a {
   box-shadow: 5px 5px 0 var(--ink);
 }
 
-/* 01: Featured ISL Recognizer — Full-width Hero Case File */
+/* 01: ISL Alphabet Recognizer — Full-bleed Hybrid Featured Dossier */
 .case-file--featured {
-  grid-template-columns: minmax(0, 1.05fr) minmax(320px, 1.1fr);
-  align-items: center;
-  background: var(--bg-sheet);
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 1.12fr);
+  align-items: stretch;
+  padding: 0;
   border-width: 2px;
-  box-shadow: 6px 6px 0 var(--blueprint-blue);
+  box-shadow: 7px 7px 0 var(--blueprint-blue);
+  overflow: hidden;
 }
 
 .case-file--featured:hover {
-  box-shadow: 8px 8px 0 var(--signal-red);
+  box-shadow: 9px 9px 0 var(--signal-red);
 }
 
-/* 02: Autograd — Mathematical Notebook Spread (7 cols) */
+.case-file--featured .case-file__content {
+  padding: 32px;
+  background: var(--bg-sheet);
+}
+
+.case-file--featured .case-file__visual-pane {
+  background: var(--bg-charcoal);
+  padding: 24px;
+  border-left: 1.5px solid var(--border-ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.class-matrix-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--bg-charcoal-deep);
+  border: 1px solid var(--border-dark);
+  color: var(--bg-paper);
+}
+
+/* 02: Autograd From Scratch — Ruled Mathematical Notebook Spread */
 .case-file--notebook {
   grid-column: span 7;
   grid-template-columns: 1fr;
-  background: var(--bg-sheet);
-  border-left: 5px solid var(--signal-red);
+  padding-left: 44px;
+  background-color: var(--bg-sheet);
+  background-image:
+    linear-gradient(to right, transparent 30px, rgba(213, 43, 39, 0.4) 30px, rgba(213, 43, 39, 0.4) 31px, transparent 31px),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 27px, rgba(36, 77, 134, 0.08) 27px, rgba(36, 77, 134, 0.08) 28px);
 }
 
-/* 03: MNIST — Compact Visual Card (5 cols) */
+.notebook-eq-banner {
+  padding: 8px 12px;
+  background: var(--blueprint-tint);
+  border-left: 3px solid var(--blueprint-blue);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--blueprint-blue);
+}
+
+/* 03: MNIST Digit Classifier — Compact Specimen Sheet */
 .case-file--compact {
   grid-column: span 5;
   grid-template-columns: 1fr;
   background: var(--bg-paper-alt);
+  border-top: 5px solid var(--ink);
 }
 
-/* 04: Hostel Wi-Fi — Data Viz Charcoal Dashboard (7 cols) */
+/* 04: Hostel Wi-Fi Prediction — Dark Data Research Plate */
 .case-file--dataviz {
   grid-column: span 7;
   grid-template-columns: 1fr;
@@ -920,21 +1064,42 @@ a {
 }
 
 .case-file--dataviz:hover {
-  box-shadow: 5px 5px 0 var(--blueprint-blue);
+  box-shadow: 6px 6px 0 var(--blueprint-blue);
 }
 
-/* 05: Judicial Scheduler — Systems & Workflow Sheet (5 cols) */
+.dataviz-kpi-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--bg-charcoal-deep);
+  border: 1px solid var(--border-dark);
+}
+
+.dataviz-kpi-num {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  line-height: 1;
+  color: var(--signal-red);
+}
+
+/* 05: Judicial Case Scheduler — Blueprint Architecture Sheet */
 .case-file--systems {
   grid-column: span 5;
   grid-template-columns: 1fr;
-  background: var(--bg-paper-alt);
-  border-top: 4px solid var(--blueprint-blue);
+  background-color: var(--bg-sheet);
+  background-image:
+    linear-gradient(to right, rgba(36, 77, 134, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(36, 77, 134, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border-top: 5px solid var(--blueprint-blue);
 }
 
 .case-file__content {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 13px;
   min-width: 0;
 }
 
@@ -948,20 +1113,20 @@ a {
 .case-file__title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.3vw, 2.25rem);
+  font-size: clamp(1.45rem, 2.25vw, 2.15rem);
   line-height: 1.06;
   letter-spacing: -0.02em;
 }
 
 .case-file__desc {
   margin: 0;
-  font-size: 0.98rem;
-  line-height: 1.6;
+  font-size: 0.97rem;
+  line-height: 1.62;
   color: var(--ink-secondary);
 }
 
 .case-file--dataviz .case-file__desc {
-  color: #D4D0C7;
+  color: #D6D2C9;
 }
 
 .case-file__visual {
@@ -983,7 +1148,7 @@ a {
   transform: scale(1.015);
 }
 
-/* Visual Pipeline Diagram Strip */
+/* Pipeline Diagram Strip */
 .pipeline-strip {
   display: flex;
   flex-wrap: wrap;
@@ -1028,7 +1193,7 @@ a {
 
 .stack-pill {
   padding: 3px 8px;
-  background: var(--blueprint-soft);
+  background: var(--blueprint-tint);
   border: 1px solid rgba(36, 77, 134, 0.3);
   font-family: var(--font-mono);
   font-size: 0.6875rem;
@@ -1044,7 +1209,7 @@ a {
 .limitation-note {
   padding: 10px 12px;
   border-left: 3px solid var(--signal-red);
-  background: var(--red-soft);
+  background: var(--red-tint);
   font-size: 0.875rem;
   line-height: 1.5;
   color: var(--ink);
@@ -1055,6 +1220,30 @@ a {
   color: var(--bg-paper);
 }
 
+/* Inline Expandable Details Accordion inside Case Files */
+.case-inline-panel {
+  padding: 12px 14px;
+  background: var(--bg-paper);
+  border: 1px dashed var(--border-ink);
+  font-size: 0.89rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.case-file--dataviz .case-inline-panel {
+  background: var(--bg-charcoal-deep);
+  border-color: var(--border-dark);
+  color: #D6D2C9;
+}
+
+.case-inline-panel[hidden] {
+  display: none;
+}
+
+.case-inline-panel p {
+  margin: 4px 0 0;
+}
+
 .case-file__actions {
   display: flex;
   flex-wrap: wrap;
@@ -1063,10 +1252,10 @@ a {
   padding-top: 6px;
 }
 
-/* Subordinate Hardware Subsection */
+/* Subordinate Hardware Appendix */
 .hardware-subsection {
   margin-top: 48px;
-  padding: 28px;
+  padding: 26px;
   background: var(--bg-paper-alt);
   border: 1.5px dashed var(--border-ink);
 }
@@ -1077,20 +1266,20 @@ a {
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
-  padding-bottom: 16px;
-  margin-bottom: 20px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
   border-bottom: 1px solid var(--border-rule);
 }
 
 .hardware-subsection__title {
   margin: 4px 0 0;
   font-family: var(--font-display);
-  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-size: clamp(1.18rem, 1.9vw, 1.5rem);
 }
 
 .hardware-card {
   display: grid;
-  grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(260px, 0.88fr) minmax(0, 1.25fr);
   gap: 24px;
   align-items: center;
   padding: 22px;
@@ -1126,11 +1315,11 @@ a {
 .led-dot--yellow { background: #D9A404; }
 .led-dot--red { background: #D52B27; }
 
-/* ==================== ABOUT SECTION ==================== */
-.about-notebook-grid {
+/* ==================== ABOUT: OPEN JOURNAL SPREAD ==================== */
+.about-spread {
   display: grid;
   grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.35fr);
-  gap: 40px;
+  gap: 48px;
   align-items: start;
 }
 
@@ -1140,13 +1329,15 @@ a {
   gap: 18px;
 }
 
-.dossier-spec-card {
+.dossier-spec-ticket {
+  margin: 8px 0 0;
+  padding: 18px;
   background: var(--bg-sheet);
   border: 1.5px solid var(--border-ink);
-  padding: 18px;
+  box-shadow: 4px 4px 0 var(--blueprint-blue);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .spec-row {
@@ -1157,26 +1348,41 @@ a {
   border-bottom: 1px solid var(--border-rule);
 }
 
+.spec-row dd {
+  margin: 0;
+}
+
 .spec-row:last-child {
   padding-bottom: 0;
   border-bottom: 0;
 }
 
-.notebook-sheet {
-  background: var(--bg-sheet);
-  border: 1.5px solid var(--border-ink);
-  border-left: 5px solid var(--blueprint-blue);
-  padding: 28px;
+.about-editorial-col {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 24px;
+}
+
+.editorial-entry {
+  padding-top: 14px;
+  border-top: 1.5px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.editorial-entry--offset {
+  padding-left: 24px;
+  border-top: 1px solid var(--border-rule);
+  border-left: 3px solid var(--signal-red);
 }
 
 .erp-note-box {
-  margin-top: 6px;
-  padding: 18px 20px;
-  background: var(--bg-paper);
-  border: 1px solid var(--border-ink);
+  margin-top: 4px;
+  padding: 20px 22px;
+  background: var(--bg-sheet);
+  border: 1.5px solid var(--border-ink);
+  border-left: 5px solid var(--blueprint-blue);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1198,56 +1404,66 @@ a {
 .erp-note-box p {
   margin: 0;
   font-size: 0.94rem;
-  line-height: 1.6;
+  line-height: 1.62;
   color: var(--ink-secondary);
 }
 
-/* ==================== SKILLS TECHNICAL INDEX ==================== */
+/* ==================== SKILLS: TECHNICAL REFERENCE LEDGER ==================== */
 .skills-head-row {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
-.skills-reference-grid {
+.skills-ledger {
+  border: 1.5px solid var(--border-ink);
+  background: var(--bg-sheet);
+}
+
+.skill-band {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.42fr) minmax(0, 1fr);
+  border-bottom: 1px solid var(--border-ink);
+}
+
+.skill-band:last-child {
+  border-bottom: 0;
+}
+
+.skill-band__meta {
+  padding: 20px;
+  background: var(--blueprint-tint);
+  border-right: 1px solid var(--border-ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.skill-band__title {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.skill-band__grid {
+  padding: 16px 20px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.skill-group {
-  background: var(--bg-sheet);
-  border: 1.5px solid var(--border-ink);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.skill-group__head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border-rule);
-}
-
-.skill-group__items {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  gap: 10px;
+  align-content: center;
 }
 
 .skill-row-btn {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
-  min-height: 42px;
+  min-height: 44px;
   padding: 8px 12px;
   background: var(--bg-paper);
   border: 1px solid var(--border-rule);
@@ -1258,7 +1474,7 @@ a {
 
 .skill-row-btn:hover {
   border-color: var(--ink);
-  transform: translateX(3px);
+  transform: translateY(-2px);
 }
 
 .skill-row-btn.is-selected {
@@ -1269,16 +1485,17 @@ a {
 
 .skill-row-btn__name {
   font-weight: 600;
-  font-size: 0.93rem;
+  font-size: 0.92rem;
 }
 
 .prof-tag {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.625rem;
   font-weight: 500;
-  padding: 2px 7px;
+  padding: 2px 6px;
   text-transform: uppercase;
   border: 1px solid currentColor;
+  white-space: nowrap;
 }
 
 .prof-tag--implemented { color: var(--blueprint-blue); }
@@ -1292,7 +1509,7 @@ a {
 }
 
 .skill-inspector {
-  margin-top: 22px;
+  margin-top: 20px;
   padding: 18px 22px;
   background: var(--bg-paper-alt);
   border: 1.5px solid var(--border-ink);
@@ -1326,7 +1543,7 @@ a {
 .editorial-timeline {
   list-style: none;
   margin: 0;
-  padding: 0 0 0 24px;
+  padding: 0 0 0 28px;
   border-left: 2px solid var(--ink);
   display: flex;
   flex-direction: column;
@@ -1343,12 +1560,13 @@ a {
 .timeline-item::before {
   content: "";
   position: absolute;
-  left: -32px;
+  left: -36px;
   top: 24px;
   width: 14px;
   height: 14px;
   background: var(--signal-red);
   border: 2px solid var(--ink);
+  transform: rotate(45deg);
 }
 
 .timeline-item__top {
@@ -1361,18 +1579,18 @@ a {
 }
 
 .timeline-item h3 {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   font-family: var(--font-display);
   font-size: 1.25rem;
 }
 
 .timeline-item p {
-  margin: 0;
+  margin: 4px 0 0;
   color: var(--ink-secondary);
   font-size: 0.94rem;
 }
 
-/* ==================== CURRENTLY LEARNING ==================== */
+/* ==================== OPEN NOTEBOOK / CURRENTLY LEARNING ==================== */
 .learning-head {
   display: flex;
   flex-wrap: wrap;
@@ -1389,12 +1607,18 @@ a {
 }
 
 .learning-card {
+  position: relative;
   background: var(--bg-sheet);
   border: 1.5px solid var(--border-ink);
+  border-top: 4px solid var(--blueprint-blue);
   padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.learning-card:nth-child(even) {
+  border-top-color: var(--signal-red);
 }
 
 .learning-card__top {
@@ -1416,12 +1640,15 @@ a {
   color: var(--ink-secondary);
 }
 
-/* ==================== CONTACT & FOOTER ==================== */
+/* ==================== CONTACT & TECHNICAL PROFILES ==================== */
 .contact-section {
   padding-bottom: 44px;
 }
 
 .contact-journal-grid {
+  padding: 28px;
+  border: 1px solid var(--border-dark);
+  background: rgba(24, 24, 23, 0.6);
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.95fr);
   gap: 44px;
@@ -1437,11 +1664,21 @@ a {
   color: var(--bg-paper);
 }
 
+.signal-dot-char {
+  color: var(--signal-red);
+}
+
 .contact-copy {
-  margin: 0;
+  margin: 0 0 24px;
   max-width: 52ch;
   color: #D2CEC4;
   font-size: 1.03rem;
+}
+
+.contact-cta-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .profiles-list {
@@ -1458,7 +1695,7 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: 16px 18px;
+  padding: 15px 18px;
   background: var(--bg-charcoal-deep);
   border: 1px solid var(--border-dark);
   text-decoration: none;
@@ -1467,7 +1704,7 @@ a {
 
 .profile-link:hover {
   border-color: var(--signal-red);
-  background: #2A2625;
+  background: #2A2524;
   transform: translateX(4px);
 }
 
@@ -1499,7 +1736,7 @@ a {
 }
 
 .journal-footer {
-  margin-top: 56px;
+  margin-top: 52px;
   padding-top: 20px;
   border-top: 1px solid var(--border-dark);
   display: flex;
@@ -1686,16 +1923,31 @@ a {
   .header-telemetry {
     display: none;
   }
+
+  .skill-band__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 1024px) {
   .hero-grid,
   .case-file--featured,
   .hardware-card,
-  .about-notebook-grid,
+  .about-spread,
   .milestones-layout,
-  .contact-journal-grid {
+  .contact-journal-grid,
+  .skill-band {
     grid-template-columns: 1fr;
+  }
+
+  .case-file--featured .case-file__visual-pane {
+    border-left: 0;
+    border-top: 1.5px solid var(--border-ink);
+  }
+
+  .skill-band__meta {
+    border-right: 0;
+    border-bottom: 1px solid var(--border-ink);
   }
 
   .case-file--notebook,
@@ -1705,7 +1957,6 @@ a {
     grid-column: span 12;
   }
 
-  .skills-reference-grid,
   .learning-notebook-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1727,22 +1978,29 @@ a {
     --header-h: 62px;
   }
 
-  .folio-badge {
+  .folio-badge,
+  .masthead-stamp {
     display: none;
+  }
+
+  .journal-masthead {
+    padding: 18px 16px 20px;
   }
 
   .section-block {
     padding-block: 48px;
   }
 
-  .skills-reference-grid,
+  .interest-index__list,
+  .skill-band__grid,
   .learning-notebook-grid,
   .case-dialog__columns,
   .collage-meta-footer {
     grid-template-columns: 1fr;
   }
 
-  .hero-actions .btn {
+  .hero-actions .btn,
+  .contact-cta-wrap .btn {
     width: 100%;
   }
 
@@ -1753,10 +2011,20 @@ a {
   }
 
   .case-file,
+  .case-file--featured .case-file__content,
+  .case-file--featured .case-file__visual-pane,
   .hardware-subsection,
   .hardware-card,
-  .notebook-sheet {
+  .contact-journal-grid {
     padding: 18px;
+  }
+
+  .case-file--notebook {
+    padding-left: 36px;
+  }
+
+  .editorial-entry--offset {
+    padding-left: 14px;
   }
 
   .editorial-timeline {

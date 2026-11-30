@@ -32,6 +32,16 @@
     animation: cover-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
   }
 
+  @keyframes circle-draw {
+    from { stroke-dashoffset: 480; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  .hand-circle-svg path {
+    stroke-dasharray: 480;
+    animation: circle-draw 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both;
+  }
+
   /* Native Scroll-Driven Progress Bar */
   @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
     @keyframes folio-scroll-bar {

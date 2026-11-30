@@ -369,7 +369,24 @@ function renderProjects(softwareContainer, hardwareContainer, filterEl) {
     expandBtn.textContent = 'Expand Case File';
     expandBtn.addEventListener('click', () => openProjectModal(project));
 
-    actions.appendChild(expandBtn);
+    const inlinePanel = document.createElement('div');
+    inlinePanel.className = 'case-inline-panel';
+    inlinePanel.hidden = true;
+    inlinePanel.innerHTML = `<span class="mono-micro ${variant === 'dataviz' ? '' : 'mono-micro--blue'}">PROBLEM &amp; APPROACH</span><p>${project.problemAndApproach}</p>`;
+
+    const inlineToggleBtn = document.createElement('button');
+    inlineToggleBtn.type = 'button';
+    inlineToggleBtn.className = `btn ${variant === 'dataviz' ? 'btn--dark-outline' : 'btn--outline'}`;
+    inlineToggleBtn.setAttribute('aria-expanded', 'false');
+    inlineToggleBtn.textContent = 'Notes +';
+    inlineToggleBtn.addEventListener('click', () => {
+      const nextOpen = inlinePanel.hidden;
+      inlinePanel.hidden = !nextOpen;
+      inlineToggleBtn.setAttribute('aria-expanded', String(nextOpen));
+      inlineToggleBtn.textContent = nextOpen ? 'Notes −' : 'Notes +';
+    });
+
+    actions.append(expandBtn, inlineToggleBtn);
 
     if (project.githubUrl) {
       const repoLink = document.createElement('a');
@@ -382,7 +399,26 @@ function renderProjects(softwareContainer, hardwareContainer, filterEl) {
       actions.appendChild(repoLink);
     }
 
-    content.append(meta, noteTag, title, desc, pipeline, stackWrap);
+    content.append(meta, noteTag, title, desc);
+
+    if (variant === 'notebook') {
+      const eqBanner = document.createElement('div');
+      eqBanner.className = 'notebook-eq-banner';
+      eqBanner.textContent = 'CHAIN RULE // ∂L/∂u = Σ (∂L/∂v · ∂v/∂u) · p ← p − η · p.grad';
+      content.appendChild(eqBanner);
+    }
+
+    if (variant === 'dataviz') {
+      const kpiStrip = document.createElement('div');
+      kpiStrip.className = 'dataviz-kpi-strip';
+      kpiStrip.innerHTML = `
+        <span class="dataviz-kpi-num">4,712</span>
+        <span class="mono-micro">SESSIONS ANALYZED · TARGET = DATA TRANSFERRED / DURATION (PROXY, NOT MBPS)</span>
+      `;
+      content.appendChild(kpiStrip);
+    }
+
+    content.append(pipeline, stackWrap);
 
     if (project.number === '01' || project.number === '04' || project.number === '05') {
       const lim = document.createElement('div');
@@ -391,10 +427,19 @@ function renderProjects(softwareContainer, hardwareContainer, filterEl) {
       content.appendChild(lim);
     }
 
-    content.appendChild(actions);
+    content.append(inlinePanel, actions);
 
     if (variant === 'featured') {
-      article.append(content, visualBtn);
+      const visualPane = document.createElement('div');
+      visualPane.className = 'case-file__visual-pane';
+      const matrixStrip = document.createElement('div');
+      matrixStrip.className = 'class-matrix-strip';
+      matrixStrip.innerHTML = `
+        <span class="mono-micro">36 CLASSES: A–Z · 0–9</span>
+        <span class="mono-micro">ILLUSTRATIVE CV DIAGRAM</span>
+      `;
+      visualPane.append(visualBtn, matrixStrip);
+      article.append(content, visualPane);
     } else {
       article.append(visualBtn, content);
     }
