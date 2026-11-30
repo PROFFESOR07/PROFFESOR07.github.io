@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" fill="none" role="img" aria-label="Mathematical notebook spread illustrating scalar computational graph and reverse-mode backpropagation">
+  <rect width="640" height="320" fill="#F8F6F0"/>
+  <!-- Ruled notebook lines -->
+  <path d="M0 40H640M0 72H640M0 104H640M0 136H640M0 168H640M0 200H640M0 232H640M0 264H640M0 296H640" stroke="#E8E4DB" stroke-width="1"/>
+  <line x1="48" y1="0" x2="48" y2="320" stroke="#D52B27" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="64" y="28" fill="#244D86" font-family="monospace" font-size="11" letter-spacing="1">FIG 02.A // SCALAR COMPUTATIONAL GRAPH &amp; CHAIN RULE</text>
+
+  <!-- Forward edges (Blueprint Blue) -->
+  <path d="M148 92L236 144M148 196L236 144M276 144L362 144M276 244L362 144M404 144L496 144" stroke="#244D86" stroke-width="2"/>
+  <!-- Backward gradient arrows (Signal Red dashed) -->
+  <path d="M496 164L404 164M362 164L276 164M236 164L148 214M236 126L148 76" stroke="#D52B27" stroke-width="1.5" stroke-dasharray="5 3"/>
+
+  <!-- Nodes -->
+  <rect x="74" y="68" width="74" height="46" fill="#F2EFE8" stroke="#171717" stroke-width="1.5"/>
+  <text x="111" y="88" text-anchor="middle" fill="#171717" font-family="monospace" font-size="11" font-weight="bold">w · x</text>
+  <text x="111" y="104" text-anchor="middle" fill="#D52B27" font-family="monospace" font-size="9">grad: ∂L/∂x</text>
+
+  <rect x="74" y="172" width="74" height="46" fill="#F2EFE8" stroke="#171717" stroke-width="1.5"/>
+  <text x="111" y="192" text-anchor="middle" fill="#171717" font-family="monospace" font-size="11" font-weight="bold">bias b</text>
+  <text x="111" y="208" text-anchor="middle" fill="#D52B27" font-family="monospace" font-size="9">grad: ∂L/∂b</text>
+
+  <circle cx="256" cy="144" r="22" fill="#244D86"/>
+  <text x="256" y="149" text-anchor="middle" fill="#F2EFE8" font-family="monospace" font-size="16" font-weight="bold">+</text>
+
+  <rect x="218" y="224" width="76" height="40" fill="#F2EFE8" stroke="#171717" stroke-width="1.5"/>
+  <text x="256" y="248" text-anchor="middle" fill="#171717" font-family="monospace" font-size="10">y_target</text>
+
+  <rect x="352" y="118" width="66" height="52" fill="#171717"/>
+  <text x="385" y="142" text-anchor="middle" fill="#F2EFE8" font-family="monospace" font-size="11" font-weight="bold">tanh</text>
+  <text x="385" y="158" text-anchor="middle" fill="#D52B27" font-family="monospace" font-size="9">1 - t²</text>
+
+  <rect x="496" y="118" width="102" height="52" fill="#D52B27"/>
+  <text x="547" y="142" text-anchor="middle" fill="#F2EFE8" font-family="monospace" font-size="12" font-weight="bold">LOSS L</text>
+  <text x="547" y="158" text-anchor="middle" fill="#F2EFE8" font-family="monospace" font-size="9">grad = 1.0</text>
+
+  <!-- Equations footer -->
+  <text x="64" y="294" fill="#244D86" font-family="monospace" font-size="9.8">FORWARD: data = f(inputs) | BACKWARD: ∂L/∂u = Σ(∂L/∂v·∂v/∂u) | STEP: p ← p - η·p.grad</text>
+</svg>

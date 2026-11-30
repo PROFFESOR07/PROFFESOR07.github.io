@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" fill="none" role="img" aria-label="Illustrative technical diagram for ISL Alphabet Recognizer showing MediaPipe hand landmarks, cropping, ResNet18 layers, and 36-class output">
+  <rect width="760" height="380" fill="#222222"/>
+  <path d="M0 95H760M0 190H760M0 285H760M190 0V380M380 0V380M570 0V380" stroke="#2D2D2A" stroke-dasharray="3 4"/>
+  <!-- Corner registration marks -->
+  <path d="M16 24H32M24 16V32M728 24H744M736 16V32M16 356H32M24 348V364M728 356H744M736 348V364" stroke="#92908A" stroke-width="1.2"/>
+  <text x="42" y="30" fill="#92908A" font-family="monospace" font-size="11" letter-spacing="1.2">FIG 01.A // ILLUSTRATIVE CV PIPELINE · 36 CLASSES (A–Z, 0–9)</text>
+
+  <!-- Stage 1: Webcam + MediaPipe Hand Detection -->
+  <rect x="40" y="64" width="210" height="236" fill="#1A1A1A" stroke="#F2EFE8" stroke-width="1.5"/>
+  <text x="52" y="84" fill="#F2EFE8" font-family="monospace" font-size="10">WEBCAM + MEDIAPIPE</text>
+  <!-- Bounding box -->
+  <rect x="76" y="102" width="138" height="168" stroke="#D52B27" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <path d="M76 116V102H90M200 102H214V116M76 256V270H90M200 270H214V256" stroke="#D52B27" stroke-width="2.5"/>
+  <!-- Stylized hand skeleton landmarks -->
+  <path d="M145 248L145 212M145 212L112 192L98 166M145 212L126 168L122 132M145 212L146 158L146 122M145 212L166 164L170 130M145 212L184 184L194 156" stroke="#244D86" stroke-width="2.5"/>
+  <circle cx="145" cy="248" r="4" fill="#F2EFE8"/>
+  <circle cx="145" cy="212" r="4.5" fill="#D52B27"/>
+  <circle cx="98" cy="166" r="3.5" fill="#F2EFE8"/>
+  <circle cx="122" cy="132" r="3.5" fill="#F2EFE8"/>
+  <circle cx="146" cy="122" r="3.5" fill="#F2EFE8"/>
+  <circle cx="170" cy="130" r="3.5" fill="#F2EFE8"/>
+  <circle cx="194" cy="156" r="3.5" fill="#F2EFE8"/>
+  <text x="82" y="288" fill="#92908A" font-family="monospace" font-size="9">ROI CROP + NORMALIZE</text>
+
+  <!-- Arrow 1 -->
+  <path d="M250 182H296" stroke="#D52B27" stroke-width="2"/>
+  <polygon points="296,182 286,177 286,187" fill="#D52B27"/>
+
+  <!-- Stage 2: ResNet18 Transfer Learning Backbone -->
+  <rect x="298" y="84" width="222" height="196" fill="#1A1A1A" stroke="#244D86" stroke-width="1.75"/>
+  <text x="312" y="106" fill="#F2EFE8" font-family="monospace" font-size="11" font-weight="bold">RESNET18 BACKBONE</text>
+  <rect x="314" y="122" width="36" height="122" fill="#244D86"/>
+  <rect x="358" y="136" width="32" height="108" fill="#2D5DA1"/>
+  <rect x="398" y="150" width="28" height="94" fill="#3A6EB8"/>
+  <rect x="434" y="164" width="24" height="80" fill="#D52B27"/>
+  <rect x="466" y="176" width="36" height="68" fill="#F2EFE8"/>
+  <text x="320" y="264" fill="#92908A" font-family="monospace" font-size="9">CONV LAYERS → GAP → FC(36)</text>
+  <!-- Residual skip arc -->
+  <path d="M332 122C332 108 412 108 412 150" stroke="#D52B27" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <!-- Arrow 2 -->
+  <path d="M520 182H564" stroke="#D52B27" stroke-width="2"/>
+  <polygon points="564,182 554,177 554,187" fill="#D52B27"/>
+
+  <!-- Stage 3: Prediction & Class Annotation -->
+  <rect x="566" y="64" width="154" height="236" fill="#F2EFE8" stroke="#171717" stroke-width="1.5"/>
+  <text x="580" y="88" fill="#244D86" font-family="monospace" font-size="10" font-weight="bold">CLASS OUTPUT</text>
+  <rect x="580" y="104" width="126" height="64" fill="#171717"/>
+  <text x="643" y="146" text-anchor="middle" fill="#F2EFE8" font-family="sans-serif" font-size="34" font-weight="bold">A</text>
+  <text x="580" y="190" fill="#171717" font-family="monospace" font-size="10">CLASSES: A–Z, 0–9</text>
+  <text x="580" y="208" fill="#D52B27" font-family="monospace" font-size="10">CONFIDENCE DISPLAY</text>
+  <rect x="580" y="220" width="126" height="8" fill="#E8E4DB" stroke="#171717"/>
+  <rect x="580" y="220" width="96" height="8" fill="#D52B27"/>
+  <rect x="580" y="242" width="126" height="8" fill="#E8E4DB" stroke="#171717"/>
+  <rect x="580" y="242" width="38" height="8" fill="#244D86"/>
+  <text x="580" y="284" fill="#5C5A55" font-family="monospace" font-size="9">OPENCV LIVE INFERENCE</text>
+
+  <text x="40" y="346" fill="#92908A" font-family="monospace" font-size="10">NOTE: REAL-WORLD WEBCAM INFERENCE VARIES WITH LIGHTING, BACKGROUND, ANGLE &amp; HAND POSITIONING.</text>
+</svg>

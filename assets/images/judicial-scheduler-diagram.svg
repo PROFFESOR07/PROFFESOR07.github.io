@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" fill="none" role="img" aria-label="Systems workflow diagram for Judicial Case Scheduler">
+  <rect width="640" height="280" fill="#E8E4DB"/>
+  <rect x="0.5" y="0.5" width="639" height="279" stroke="#171717"/>
+  <text x="20" y="26" fill="#244D86" font-family="monospace" font-size="10" letter-spacing="1">FIG 05.A // COLLABORATIVE SCHEDULING ARCHITECTURE (TEAM HACKATHON PROJECT)</text>
+
+  <!-- Row 1 -->
+  <rect x="24" y="56" width="128" height="60" fill="#F2EFE8" stroke="#171717" stroke-width="1.5"/>
+  <text x="88" y="84" text-anchor="middle" fill="#171717" font-family="monospace" font-size="10" font-weight="bold">CASE</text>
+  <text x="88" y="99" text-anchor="middle" fill="#5C5A55" font-family="monospace" font-size="9">REGISTRATION</text>
+
+  <path d="M152 86H182" stroke="#171717" stroke-width="2"/>
+
+  <rect x="182" y="56" width="136" height="60" fill="#244D86"/>
+  <text x="250" y="84" text-anchor="middle" fill="#F2EFE8" font-family="monospace" font-size="10" font-weight="bold">HEARING CLASS</text>
+  <text x="250" y="99" text-anchor="middle" fill="#E8E4DB" font-family="monospace" font-size="9">SHORT vs LONG</text>
+
+  <path d="M318 86H348" stroke="#171717" stroke-width="2"/>
+
+  <rect x="348" y="56" width="132" height="60" fill="#F2EFE8" stroke="#171717" stroke-width="1.5"/>
+  <text x="414" y="84" text-anchor="middle" fill="#171717" font-family="monospace" font-size="10" font-weight="bold">PRIORITY QUEUE</text>
+  <text x="414" y="99" text-anchor="middle" fill="#D52B27" font-family="monospace" font-size="9">FAIR BOUNDED</text>
+
+  <path d="M480 86H510" stroke="#171717" stroke-width="2"/>
+
+  <rect x="510" y="56" width="106" height="60" fill="#171717"/>
+  <text x="563" y="84" text-anchor="middle" fill="#F2EFE8" font-family="monospace" font-size="10" font-weight="bold">ENGINE</text>
+  <text x="563" y="99" text-anchor="middle" fill="#92908A" font-family="monospace" font-size="9">SCHEDULER</text>
+
+  <!-- Loop & outputs -->
+  <path d="M563 116V154H250V176" stroke="#D52B27" stroke-width="1.75"/>
+  <path d="M414 154V176" stroke="#171717" stroke-width="1.75"/>
+  <path d="M88 116V154H250" stroke="#244D86" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <rect x="148" y="176" width="186" height="58" fill="#D52B27"/>
+  <text x="241" y="202" text-anchor="middle" fill="#F2EFE8" font-family="monospace" font-size="10" font-weight="bold">DYNAMIC ETA</text>
+  <text x="241" y="218" text-anchor="middle" fill="#F2EFE8" font-family="monospace" font-size="9">TIME-CREDIT RECOVERY</text>
+
+  <rect x="358" y="176" width="212" height="58" fill="#F2EFE8" stroke="#171717" stroke-width="1.5"/>
+  <text x="464" y="202" text-anchor="middle" fill="#171717" font-family="monospace" font-size="10" font-weight="bold">ADMIN + USER VIEW</text>
+  <text x="464" y="218" text-anchor="middle" fill="#5C5A55" font-family="monospace" font-size="9">TRANSPARENT QUEUE STATUS</text>
+
+  <text x="24" y="262" fill="#5C5A55" font-family="monospace" font-size="9.5">CODE.INIT() HACKATHON · CSEA NIT CALICUT · FEB 2026</text>
+</svg>

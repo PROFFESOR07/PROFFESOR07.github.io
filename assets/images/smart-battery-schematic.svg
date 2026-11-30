@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" fill="none" role="img" aria-label="Circuit diagram for PIC18F452 battery monitoring and automatic load protection">
+  <rect width="600" height="260" fill="#F2EFE8"/>
+  <rect x="0.5" y="0.5" width="599" height="259" stroke="#171717"/>
+  <path d="M0 65H600M0 130H600M0 195H600M150 0V260M300 0V260M450 0V260" stroke="#E8E4DB"/>
+  <text x="18" y="24" fill="#244D86" font-family="monospace" font-size="10" letter-spacing="1">FIG 06.A // 3.7V LI-ION · PIC18F452 EMBEDDED CIRCUIT FLOW</text>
+
+  <!-- Battery + Divider -->
+  <rect x="24" y="72" width="112" height="96" fill="#E8E4DB" stroke="#171717" stroke-width="1.5"/>
+  <text x="80" y="108" text-anchor="middle" fill="#171717" font-family="monospace" font-size="11" font-weight="bold">3.7V LI-ION</text>
+  <text x="80" y="126" text-anchor="middle" fill="#5C5A55" font-family="monospace" font-size="9">+ RESISTOR</text>
+  <text x="80" y="140" text-anchor="middle" fill="#5C5A55" font-family="monospace" font-size="9">DIVIDER</text>
+
+  <path d="M136 120H188" stroke="#244D86" stroke-width="2"/>
+
+  <!-- PIC18F452 -->
+  <rect x="188" y="54" width="184" height="132" fill="#222222" stroke="#171717" stroke-width="2"/>
+  <text x="280" y="84" text-anchor="middle" fill="#F2EFE8" font-family="monospace" font-size="13" font-weight="bold">PIC18F452</text>
+  <text x="280" y="106" text-anchor="middle" fill="#92908A" font-family="monospace" font-size="10">PIC ASSEMBLY · ADC</text>
+  <rect x="214" y="122" width="132" height="44" fill="#171717" stroke="#244D86"/>
+  <text x="280" y="148" text-anchor="middle" fill="#F2EFE8" font-family="monospace" font-size="10">THRESHOLD LOGIC</text>
+
+  <!-- Outputs -->
+  <path d="M372 86H430" stroke="#D52B27" stroke-width="2"/>
+  <rect x="430" y="58" width="146" height="52" fill="#E8E4DB" stroke="#171717" stroke-width="1.5"/>
+  <text x="503" y="81" text-anchor="middle" fill="#171717" font-family="monospace" font-size="10" font-weight="bold">MOSFET SWITCH</text>
+  <text x="503" y="97" text-anchor="middle" fill="#D52B27" font-family="monospace" font-size="9">AUTO LOAD CUTOFF</text>
+
+  <path d="M372 152H430" stroke="#244D86" stroke-width="2"/>
+  <rect x="430" y="128" width="146" height="52" fill="#244D86"/>
+  <text x="503" y="151" text-anchor="middle" fill="#F2EFE8" font-family="monospace" font-size="10" font-weight="bold">UART → LAPTOP</text>
+  <text x="503" y="167" text-anchor="middle" fill="#E8E4DB" font-family="monospace" font-size="9">TELEMETRY DASHBOARD</text>
+
+  <!-- 3 LED Status -->
+  <circle cx="230" cy="218" r="7" fill="#2E8540" stroke="#171717"/>
+  <text x="244" y="222" fill="#171717" font-family="monospace" font-size="10">GREEN: GOOD</text>
+  <circle cx="348" cy="218" r="7" fill="#D9A404" stroke="#171717"/>
+  <text x="362" y="222" fill="#171717" font-family="monospace" font-size="10">YELLOW: MED</text>
+  <circle cx="468" cy="218" r="7" fill="#D52B27" stroke="#171717"/>
+  <text x="482" y="222" fill="#171717" font-family="monospace" font-size="10">RED: LOW</text>
+</svg>
