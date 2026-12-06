@@ -103,8 +103,8 @@ function renderMilestones(container) {
     li.className = 'timeline-item';
     li.innerHTML = `
       <div class="timeline-item__top">
-        <span class="folio-tag folio-tag--blue">${m.date}</span>
-        <span class="mono-micro mono-micro--red">${m.outcome}</span>
+        <span class="folio-tag folio-tag--cobalt">${m.date}</span>
+        <span class="mono-micro mono-micro--vermilion">${m.outcome}</span>
       </div>
       <h3>${m.title}</h3>
       <p class="mono-micro">${m.organizer}</p>
@@ -123,8 +123,8 @@ function renderLearning(container) {
     card.className = 'learning-card';
     card.innerHTML = `
       <div class="learning-card__top">
-        <span class="mono-micro mono-micro--blue">${entry.index}</span>
-        <span class="folio-tag ${entry.status === 'Future Direction' ? '' : 'folio-tag--charcoal'}">${entry.status}</span>
+        <span class="mono-micro mono-micro--cobalt">${entry.index}</span>
+        <span class="folio-tag ${entry.status === 'Future Direction' ? 'folio-tag--acid' : 'folio-tag--dark'}">${entry.status}</span>
       </div>
       <h3>${entry.title}</h3>
       <p>${entry.note}</p>
@@ -177,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.PortfolioUI?.initCustomCursor();
   window.PortfolioUI?.initHeaderAndScrollTelemetry();
-  window.PortfolioUI?.initRevealFallback();
   window.PortfolioUI?.initMobileDrawer();
   window.PortfolioUI?.initJournalCollageCanvas();
+  window.PortfolioUI?.initBrutalistMotion();
 });

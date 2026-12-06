@@ -288,13 +288,22 @@ function renderSoftwareFilters(filterEl, onUpdate) {
 function renderProjects(softwareContainer, hardwareContainer, filterEl) {
   if (!softwareContainer) return;
 
-  renderSoftwareFilters(filterEl, () =>
-    renderProjects(softwareContainer, hardwareContainer, filterEl)
-  );
+  renderSoftwareFilters(filterEl, () => {
+    renderProjects(softwareContainer, hardwareContainer, filterEl);
+    window.PortfolioUI?.animateFilterEntry?.('#projects-software-container .case-file');
+  });
 
   const softwareList = PROJECTS_DATA.filter((p) => p.track === 'software').filter((p) =>
     activeSoftwareFilter === 'all' ? true : p.filterKey === activeSoftwareFilter
   );
+
+  const liveCount = document.getElementById('projects-live-count');
+  if (liveCount) {
+    liveCount.textContent =
+      activeSoftwareFilter === 'all'
+        ? '05 SOFTWARE CASE FILES + 01 HARDWARE APPENDIX'
+        : `${String(softwareList.length).padStart(2, '0')} FILTERED CASE FILES · 01 HARDWARE APPENDIX BELOW`;
+  }
 
   softwareContainer.innerHTML = '';
 
@@ -326,7 +335,13 @@ function renderProjects(softwareContainer, hardwareContainer, filterEl) {
     meta.className = 'case-file__meta';
     const numTag = document.createElement('span');
     numTag.className = `folio-tag ${
-      variant === 'featured' ? 'folio-tag--red' : variant === 'dataviz' ? 'folio-tag--blue' : 'folio-tag--charcoal'
+      variant === 'featured'
+        ? 'folio-tag--vermilion'
+        : variant === 'dataviz'
+          ? 'folio-tag--acid'
+          : variant === 'systems'
+            ? 'folio-tag--cobalt'
+            : 'folio-tag--dark'
     }`;
     numTag.textContent = `FILE ${project.number}`;
 
@@ -335,7 +350,7 @@ function renderProjects(softwareContainer, hardwareContainer, filterEl) {
     catTag.textContent = project.category;
 
     const noteTag = document.createElement('span');
-    noteTag.className = 'mono-micro mono-micro--blue';
+    noteTag.className = `mono-micro ${variant === 'dataviz' ? 'mono-micro--acid' : 'mono-micro--cobalt'}`;
     noteTag.textContent = project.badgeNote;
 
     meta.append(numTag, catTag);
@@ -364,7 +379,9 @@ function renderProjects(softwareContainer, hardwareContainer, filterEl) {
 
     const expandBtn = document.createElement('button');
     expandBtn.type = 'button';
-    expandBtn.className = `btn ${variant === 'featured' ? 'btn--primary' : variant === 'dataviz' ? 'btn--blue' : 'btn--outline'}`;
+    expandBtn.className = `btn ${
+      variant === 'featured' ? 'btn--primary' : variant === 'dataviz' ? 'btn--acid' : 'btn--cobalt'
+    }`;
     expandBtn.dataset.cursor = 'EXPAND';
     expandBtn.textContent = 'Expand Case File';
     expandBtn.addEventListener('click', () => openProjectModal(project));
@@ -373,7 +390,7 @@ function renderProjects(softwareContainer, hardwareContainer, filterEl) {
     inlinePanel.className = 'case-inline-panel';
     inlinePanel.id = `case-inline-${project.id}`;
     inlinePanel.hidden = true;
-    inlinePanel.innerHTML = `<span class="mono-micro ${variant === 'dataviz' ? '' : 'mono-micro--blue'}">PROBLEM &amp; APPROACH</span><p>${project.problemAndApproach}</p>`;
+    inlinePanel.innerHTML = `<span class="mono-micro ${variant === 'dataviz' ? 'mono-micro--acid' : 'mono-micro--cobalt'}">PROBLEM &amp; APPROACH</span><p>${project.problemAndApproach}</p>`;
 
     const inlineToggleBtn = document.createElement('button');
     inlineToggleBtn.type = 'button';
@@ -475,7 +492,7 @@ function renderProjects(softwareContainer, hardwareContainer, filterEl) {
       const meta = document.createElement('div');
       meta.className = 'case-file__meta';
       const numTag = document.createElement('span');
-      numTag.className = 'folio-tag folio-tag--charcoal';
+      numTag.className = 'folio-tag folio-tag--dark';
       numTag.textContent = `FILE ${hw.number}`;
       const cat = document.createElement('span');
       cat.className = 'mono-micro';

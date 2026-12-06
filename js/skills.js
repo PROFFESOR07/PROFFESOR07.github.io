@@ -195,11 +195,11 @@ function renderSkillInspector(inspectorEl) {
   if (!inspectorEl || !selectedSkill) return;
   inspectorEl.innerHTML = `
     <div>
-      <span class="mono-micro mono-micro--blue">${selectedSkill.group} // ${selectedSkill.level}</span>
+      <span class="mono-micro">${selectedSkill.group} // ${selectedSkill.level}</span>
       <h3>${selectedSkill.name}</h3>
       <p>${selectedSkill.context}</p>
     </div>
-    <span class="folio-tag">${selectedSkill.level}</span>
+    <span class="folio-tag folio-tag--dark">${selectedSkill.level}</span>
   `;
 }
 
@@ -225,7 +225,7 @@ function renderSkills(gridEl, filterEl, inspectorEl) {
     meta.className = 'skill-band__meta';
     meta.innerHTML = `
       <div>
-        <span class="mono-micro mono-micro--blue">IDX.${groupObj.index}</span>
+        <span class="mono-micro mono-micro--cobalt">IDX.${groupObj.index}</span>
         <h3 class="skill-band__title">${groupObj.group}</h3>
       </div>
       <span class="mono-micro">${String(filteredItems.length).padStart(2, '0')} ENTRIES</span>
@@ -240,7 +240,6 @@ function renderSkills(gridEl, filterEl, inspectorEl) {
       btn.type = 'button';
       btn.className = `skill-row-btn${isSelected ? ' is-selected' : ''}`;
       btn.setAttribute('aria-pressed', String(isSelected));
-      btn.dataset.cursor = 'SPEC';
 
       const nameEl = document.createElement('span');
       nameEl.className = 'skill-row-btn__name';

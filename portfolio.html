@@ -3,52 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PRANJAL® — FIELD NOTES / ENGINEERING JOURNAL</title>
-  <meta name="description" content="Pranjal Choudhary — B.Tech Electrical and Electronics Engineering student at NIT Calicut (2025–2029). Engineering journal covering machine learning, computer vision, deep learning foundations, software systems, and embedded experiments.">
+  <title>PRANJAL® — BRUTALIST ENGINEERING LAB / FIELD NOTES</title>
+  <meta name="description" content="Pranjal Choudhary — B.Tech Electrical and Electronics Engineering student at NIT Calicut (2025–2029). Machine learning, computer vision, deep learning foundations, software systems, and embedded hardware experiments.">
   <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/styles.css?v=20261130-3">
-  <link rel="stylesheet" href="./css/animations.css?v=20261130-3">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/animations.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Subtle desktop engineering crosshair cursor -->
+  <!-- Precision Brutalist Crosshair Cursor (Desktop Fine Pointer) -->
   <div class="lab-cursor" id="lab-cursor" aria-hidden="true">
     <span class="lab-cursor__ring"></span>
     <span class="lab-cursor__dot"></span>
     <span class="lab-cursor__tag" id="lab-cursor-tag"></span>
   </div>
 
-  <!-- Minimal Editorial Navigation Bar -->
+  <!-- Brutalist Index Top Bar -->
   <header class="site-header" id="site-header">
     <div class="site-header__inner">
       <div class="brand-cluster">
-        <a href="#hero" class="brand-mark" data-cursor="COVER">
+        <a href="#hero" class="brand-mark" data-cursor="TOP">
           PRANJAL<span class="brand-mark__reg">®</span>
         </a>
-        <span class="folio-badge">FIELD NOTES / 001</span>
+        <span class="folio-badge">VOL. 001 // LAB</span>
       </div>
 
       <nav class="primary-nav" aria-label="Primary navigation">
         <ul class="primary-nav__list">
-          <li><a href="#projects" class="nav-link" data-section="projects" data-cursor="01">PROJECTS</a></li>
-          <li><a href="#about" class="nav-link" data-section="about" data-cursor="02">ABOUT</a></li>
-          <li><a href="#skills" class="nav-link" data-section="skills" data-cursor="03">SKILLS</a></li>
-          <li><a href="#milestones" class="nav-link" data-section="milestones" data-cursor="04">MILESTONES</a></li>
-          <li><a href="#learning" class="nav-link" data-section="learning" data-cursor="05">LEARNING</a></li>
-          <li><a href="#contact" class="nav-link nav-link--accent" data-section="contact" data-cursor="06">CONTACT</a></li>
+          <li><a href="#projects" class="nav-link" data-section="projects" data-cursor="01">01 PROJECTS</a></li>
+          <li><a href="#about" class="nav-link" data-section="about" data-cursor="02">02 ABOUT</a></li>
+          <li><a href="#skills" class="nav-link" data-section="skills" data-cursor="03">03 SKILLS</a></li>
+          <li><a href="#milestones" class="nav-link" data-section="milestones" data-cursor="04">04 MILESTONES</a></li>
+          <li><a href="#learning" class="nav-link" data-section="learning" data-cursor="05">05 EXPLORING</a></li>
+          <li><a href="#contact" class="nav-link nav-link--accent" data-section="contact" data-cursor="06">06 CONTACT</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <span class="header-telemetry" id="header-telemetry" aria-hidden="true">VOL.001 // 00%</span>
+        <span class="header-telemetry" id="header-telemetry" aria-hidden="true">SEC.HERO · 00%</span>
         <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
-          <span>INDEX</span>
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="M2.5 5.5H17.5M2.5 10H17.5M2.5 14.5H17.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/>
+          <span>MENU</span>
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M2 5H18M2 10H18M2 15H18" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>
           </svg>
         </button>
       </div>
@@ -58,193 +58,222 @@
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
+  <!-- Mobile Brutalist Full-Screen Index Drawer -->
   <div class="mobile-drawer" id="mobile-drawer" hidden role="dialog" aria-modal="true" aria-label="Mobile navigation menu">
     <div class="mobile-drawer__top">
-      <span class="mono-label mono-label--red">PRANJAL® // FIELD NOTES / 001</span>
+      <span class="mono-label mono-label--acid">PRANJAL® // VOL. 001</span>
       <button type="button" class="mobile-drawer__close" id="menu-close" aria-label="Close navigation menu">CLOSE [×]</button>
     </div>
     <nav aria-label="Mobile navigation">
       <ul class="mobile-drawer__list">
-        <li><a href="#projects" class="mobile-nav-link"><span class="mono-label mono-label--red">01</span> PROJECTS</a></li>
-        <li><a href="#about" class="mobile-nav-link"><span class="mono-label mono-label--red">02</span> ABOUT</a></li>
-        <li><a href="#skills" class="mobile-nav-link"><span class="mono-label mono-label--red">03</span> SKILLS</a></li>
-        <li><a href="#milestones" class="mobile-nav-link"><span class="mono-label mono-label--red">04</span> MILESTONES</a></li>
-        <li><a href="#learning" class="mobile-nav-link"><span class="mono-label mono-label--red">05</span> LEARNING</a></li>
-        <li><a href="#contact" class="mobile-nav-link"><span class="mono-label mono-label--red">06</span> CONTACT</a></li>
+        <li><a href="#projects" class="mobile-nav-link"><span class="mobile-nav-idx">01</span> PROJECTS</a></li>
+        <li><a href="#about" class="mobile-nav-link"><span class="mobile-nav-idx">02</span> ABOUT</a></li>
+        <li><a href="#skills" class="mobile-nav-link"><span class="mobile-nav-idx">03</span> SKILLS</a></li>
+        <li><a href="#milestones" class="mobile-nav-link"><span class="mobile-nav-idx">04</span> MILESTONES</a></li>
+        <li><a href="#learning" class="mobile-nav-link"><span class="mobile-nav-idx">05</span> EXPLORING</a></li>
+        <li><a href="#contact" class="mobile-nav-link"><span class="mobile-nav-idx">06</span> CONTACT</a></li>
       </ul>
     </nav>
     <div class="mobile-drawer__footer">
       <p class="mono-micro">NIT CALICUT // B.TECH EEE · 2025–2029</p>
-      <p class="hand-note hand-note--light">A work in progress. By design.</p>
+      <p class="mono-label mono-label--acid">A WORK IN PROGRESS. BY DESIGN.</p>
     </div>
   </div>
 
   <main id="main-content">
-    <!-- ==================== HERO: ENGINEERING JOURNAL COVER ==================== -->
+    <!-- ==================== HERO: BRUTALIST CREATIVE POSTER ==================== -->
     <section class="hero-section" id="hero" aria-labelledby="hero-title">
-      <div class="container">
-        <!-- Top Registration & Ruler Strip -->
-        <div class="journal-folio-strip">
-          <div class="folio-strip-group">
-            <span class="folio-tag folio-tag--red">VOL. 001</span>
-            <span class="mono-micro">ENGINEERING NOTES</span>
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="container hero-container">
+        <!-- Top System Specification Strip -->
+        <div class="hero-spec-bar" data-hero-anim>
+          <div class="spec-bar-cluster">
+            <span class="brutal-pill brutal-pill--acid">ISSUE 001</span>
+            <span class="mono-label">ENGINEERING LAB &amp; FIELD NOTES</span>
           </div>
-          <span class="mono-micro folio-strip-mid">NIT CALICUT // B.TECH EEE // 2025–2029</span>
-          <div class="folio-strip-group">
+          <span class="mono-micro spec-bar-mid">NIT CALICUT · B.TECH EEE · 2025–2029</span>
+          <div class="spec-bar-cluster">
             <span class="status-dot" aria-hidden="true"></span>
-            <span class="mono-micro mono-micro--blue">CURRENTLY EXPLORING</span>
+            <span class="mono-label mono-label--vermilion">OPEN TO BUILD &amp; LEARN</span>
           </div>
         </div>
 
-        <!-- Masthead Banner with Blueprint Coordinate Frame -->
-        <div class="journal-masthead reg-frame">
-          <span class="reg-mark reg-mark--tl" aria-hidden="true">+</span>
-          <span class="reg-mark reg-mark--tr" aria-hidden="true">+</span>
-          <span class="reg-mark reg-mark--bl" aria-hidden="true">+</span>
-          <span class="reg-mark reg-mark--br" aria-hidden="true">+</span>
+        <!-- Asymmetric Monumental Brutalist Grid -->
+        <div class="hero-poster-grid">
+          <!-- Left Slab: Monumental Display + Manifesto + Actions + Index -->
+          <div class="hero-main-slab reg-frame">
+            <span class="reg-mark reg-mark--tl" aria-hidden="true">+</span>
+            <span class="reg-mark reg-mark--tr" aria-hidden="true">+</span>
+            <span class="reg-mark reg-mark--bl" aria-hidden="true">+</span>
+            <span class="reg-mark reg-mark--br" aria-hidden="true">+</span>
 
-          <div class="masthead-top-meta">
-            <span class="mono-label">PRANJAL® — FIELD NOTES / ENGINEERING JOURNAL</span>
-            <span class="hand-note hand-note--blue" aria-hidden="true">first principles &amp; experiments ↘</span>
-          </div>
-
-          <div class="masthead-display-wrap">
-            <h1 class="hero-display" id="hero-title">PRANJAL</h1>
-            <div class="masthead-stamp" aria-hidden="true">
-              <span>REV. 001</span>
-              <span>EEE · AI/ML</span>
-            </div>
-          </div>
-
-          <div class="hero-grid">
-            <div class="hero-cover-copy">
-              <div class="hero-tagline-row">
-                <p class="hero-tagline">
-                  A work in progress.
-                  <span class="circled-phrase">
-                    <em>By design.</em>
-                    <svg class="hand-circle-svg" width="180" height="54" viewBox="0 0 180 54" preserveAspectRatio="none" fill="none" aria-hidden="true">
-                      <path d="M12 31C16 12 66 5 122 8C160 10 174 22 168 34C161 48 92 51 38 45C13 42 5 32 18 22" stroke="#D52B27" stroke-width="2.2" stroke-linecap="round"/>
-                    </svg>
-                  </span>
-                </p>
-              </div>
-
-              <p class="hero-intro">
-                I'm an Electrical and Electronics Engineering student at NIT Calicut exploring the intersection of machine learning, computer vision, software engineering and intelligent systems. I enjoy understanding how things work, implementing concepts from first principles, and building practical systems through experimentation.
-              </p>
-
-              <div class="hero-actions">
-                <a href="#projects" class="btn btn--primary" data-cursor="CASE FILES">
-                  <span>Inspect Engineering Case Files</span>
-                  <span aria-hidden="true">→</span>
-                </a>
-                <a href="#about" class="btn btn--outline" data-cursor="DOSSIER">
-                  <span>Read Field Notes</span>
-                </a>
-              </div>
-
-              <!-- Small Index of Interests -->
-              <div class="interest-index" aria-label="Index of interests">
-                <div class="interest-index__head">
-                  <span class="mono-micro mono-micro--blue">TOC // INDEX OF INTERESTS</span>
-                  <span class="mono-micro">01 — 06</span>
-                </div>
-                <ul class="interest-index__list">
-                  <li><a href="#projects" class="interest-chip"><span>01</span> Machine Learning</a></li>
-                  <li><a href="#projects" class="interest-chip"><span>02</span> Computer Vision</a></li>
-                  <li><a href="#projects" class="interest-chip"><span>03</span> Deep Learning Foundations</a></li>
-                  <li><a href="#projects" class="interest-chip"><span>04</span> Software Engineering</a></li>
-                  <li><a href="#learning" class="interest-chip"><span>05</span> Robotics &amp; Autonomy</a></li>
-                  <li><a href="#hardware-notes" class="interest-chip"><span>06</span> Embedded Systems</a></li>
-                </ul>
+            <div class="hero-masthead-head" data-hero-anim>
+              <span class="mono-micro mono-micro--cobalt">FIRST PRINCIPLES · CODE · MATH · HARDWARE</span>
+              <div class="brutal-stamp" aria-hidden="true">
+                <span>REV.02</span>
+                <span>EEE · AI/ML</span>
               </div>
             </div>
 
-            <!-- Layered Abstract Engineering Collage -->
-            <aside class="journal-collage" aria-label="Interactive engineering journal technical collage">
-              <div class="collage-tape collage-tape--tl" aria-hidden="true"></div>
-              <div class="collage-tape collage-tape--tr" aria-hidden="true"></div>
-
-              <div class="collage-reg-bar">
-                <span class="mono-micro">FIG. 00 // ENGINEERING COLLAGE</span>
-                <button type="button" class="collage-toggle" id="collage-sim-toggle" aria-label="Pause technical diagram animation">
-                  <span class="status-dot" id="collage-sim-dot" aria-hidden="true"></span>
-                  <span id="collage-sim-label">PAUSE DIAGRAM</span>
-                </button>
+            <div class="hero-display-stack">
+              <div class="display-line-mask">
+                <h1 class="hero-display" id="hero-title" data-hero-title>PRANJAL</h1>
               </div>
-
-              <div class="collage-stage">
-                <canvas id="journal-canvas" width="540" height="360" aria-label="Animated computational graph, vision bounding box, and signal waveform collage"></canvas>
-
-                <!-- Clipped Editorial Marginalia Slip -->
-                <div class="collage-note-card">
-                  <span class="mono-micro mono-micro--blue">MARGINALIA // 11.32°N 75.93°E</span>
-                  <p class="hand-note hand-note--red">code + math + circuits → working systems</p>
-                </div>
+              <div class="display-sub-row" data-hero-anim>
+                <span class="hero-subname">CHOUDHARY</span>
+                <span class="brutal-tag-box">BUILDER / RESEARCH-MINDED STUDENT</span>
               </div>
+            </div>
 
-              <div class="collage-meta-footer">
-                <div class="collage-stat">
-                  <span class="mono-micro">INSTITUTE</span>
-                  <span class="mono-label">NIT Calicut</span>
-                </div>
-                <div class="collage-stat">
-                  <span class="mono-micro">DEGREE</span>
-                  <span class="mono-label">B.Tech EEE (2025–2029)</span>
-                </div>
-                <div class="collage-stat">
-                  <span class="mono-micro">FOCUS</span>
-                  <span class="mono-label">ML · CV · Systems</span>
-                </div>
+            <p class="hero-tagline" data-hero-anim>
+              A work in progress.
+              <span class="circled-phrase">
+                <em>By design.</em>
+                <svg class="hand-underline-svg" width="190" height="52" viewBox="0 0 190 52" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                  <path d="M8 30C14 10 68 4 134 7C175 9 186 21 182 33C174 47 94 49 36 43C10 40 4 30 16 20" stroke="#FF3B1D" stroke-width="2.8" stroke-linecap="square"/>
+                </svg>
+              </span>
+            </p>
+
+            <p class="hero-intro" data-hero-anim>
+              I'm an Electrical and Electronics Engineering student at NIT Calicut exploring machine learning, computer vision, software engineering, robotics, and intelligent systems — learning how things work from first principles and shipping practical experiments.
+            </p>
+
+            <div class="hero-actions" data-hero-anim>
+              <a href="#projects" class="btn btn--primary" data-magnetic data-cursor="PROJECTS">
+                <span>Explore Case Files</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="#about" class="btn btn--outline" data-magnetic data-cursor="DOSSIER">
+                <span>Read Engineering Dossier</span>
+              </a>
+            </div>
+
+            <div class="interest-matrix" aria-label="Index of technical interests" data-hero-anim>
+              <div class="interest-matrix__head">
+                <span class="mono-micro mono-micro--cobalt">MATRIX // FOCUS DOMAINS</span>
+                <span class="mono-micro">01 — 06</span>
               </div>
-            </aside>
+              <ul class="interest-matrix__list">
+                <li><a href="#projects" class="matrix-chip"><span>01</span> Machine Learning</a></li>
+                <li><a href="#projects" class="matrix-chip"><span>02</span> Computer Vision</a></li>
+                <li><a href="#projects" class="matrix-chip"><span>03</span> Deep Learning Foundations</a></li>
+                <li><a href="#projects" class="matrix-chip"><span>04</span> Software Engineering</a></li>
+                <li><a href="#learning" class="matrix-chip"><span>05</span> Robotics &amp; Autonomy</a></li>
+                <li><a href="#hardware-notes" class="matrix-chip"><span>06</span> Embedded Systems</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right Slab: Interactive Multi-Mode Kinetic Lab Console -->
+          <aside class="hero-lab-console" aria-label="Interactive engineering lab simulation" data-hero-anim>
+            <div class="lab-console__bar">
+              <div class="lab-console__title-group">
+                <span class="brutal-pill brutal-pill--dark">FIG. 00</span>
+                <span class="mono-micro">INTERACTIVE EXPERIMENT BENCH</span>
+              </div>
+              <button type="button" class="lab-toggle-btn" id="collage-sim-toggle" aria-label="Pause technical diagram animation">
+                <span class="status-dot" id="collage-sim-dot" aria-hidden="true"></span>
+                <span id="collage-sim-label">PAUSE</span>
+              </button>
+            </div>
+
+            <div class="lab-mode-tabs" role="group" aria-label="Switch diagram mode">
+              <button type="button" class="lab-mode-btn is-active" data-lab-mode="all" aria-pressed="true">ALL SYSTEMS</button>
+              <button type="button" class="lab-mode-btn" data-lab-mode="autograd" aria-pressed="false">AUTOGRAD DAG</button>
+              <button type="button" class="lab-mode-btn" data-lab-mode="vision" aria-pressed="false">CV HAND ROI</button>
+              <button type="button" class="lab-mode-btn" data-lab-mode="signals" aria-pressed="false">ADC SIGNALS</button>
+            </div>
+
+            <div class="lab-console__stage">
+              <canvas id="journal-canvas" width="540" height="360" aria-label="Interactive animated autograd computation graph, computer vision hand ROI, and signal waveform canvas"></canvas>
+              <div class="lab-floating-note">
+                <span class="mono-micro mono-micro--acid">COORDS // 11.32°N 75.93°E</span>
+                <p>move cursor over bench to perturb gradients &amp; waveform</p>
+              </div>
+            </div>
+
+            <div class="lab-console__stats">
+              <div class="lab-stat-cell">
+                <span class="mono-micro">INSTITUTE</span>
+                <strong>NIT CALICUT</strong>
+              </div>
+              <div class="lab-stat-cell">
+                <span class="mono-micro">DISCIPLINE</span>
+                <strong>B.TECH EEE ’25–’29</strong>
+              </div>
+              <div class="lab-stat-cell">
+                <span class="mono-micro">STACK</span>
+                <strong>ML · CV · SYSTEMS</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Kinetic Brutalist Marquee Strip -->
+      <div class="kinetic-marquee" aria-label="Core technical disciplines">
+        <div class="kinetic-marquee__track" id="marquee-track">
+          <div class="kinetic-marquee__group">
+            <span>MACHINE LEARNING</span><span class="sep" aria-hidden="true">✦</span>
+            <span>COMPUTER VISION</span><span class="sep" aria-hidden="true">✦</span>
+            <span>AUTOGRAD FROM SCRATCH</span><span class="sep" aria-hidden="true">✦</span>
+            <span>PYTORCH · RESNET18</span><span class="sep" aria-hidden="true">✦</span>
+            <span>SOFTWARE SYSTEMS</span><span class="sep" aria-hidden="true">✦</span>
+            <span>PIC18F452 EMBEDDED</span><span class="sep" aria-hidden="true">✦</span>
+            <span>FIRST PRINCIPLES</span><span class="sep" aria-hidden="true">✦</span>
+          </div>
+          <div class="kinetic-marquee__group" aria-hidden="true">
+            <span>MACHINE LEARNING</span><span class="sep">✦</span>
+            <span>COMPUTER VISION</span><span class="sep">✦</span>
+            <span>AUTOGRAD FROM SCRATCH</span><span class="sep">✦</span>
+            <span>PYTORCH · RESNET18</span><span class="sep">✦</span>
+            <span>SOFTWARE SYSTEMS</span><span class="sep">✦</span>
+            <span>PIC18F452 EMBEDDED</span><span class="sep">✦</span>
+            <span>FIRST PRINCIPLES</span><span class="sep">✦</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== PROJECTS: MAIN FOCUS ==================== -->
+    <!-- ==================== SECTION 01: PROJECTS ARCHIVE ==================== -->
     <section class="section-block" id="projects" aria-labelledby="projects-title">
       <div class="container">
-        <div class="section-folio-bar" data-reveal>
-          <div class="section-folio-bar__left">
+        <div class="section-index-strip" data-reveal>
+          <div class="section-index-strip__left">
             <span class="folio-num">§ 01</span>
-            <span class="mono-label">PRIMARY ARCHIVE // SOFTWARE &amp; AI/ML FIRST</span>
+            <span class="mono-label">SELECTED WORKS // SOFTWARE &amp; AI/ML FIRST</span>
           </div>
-          <span class="mono-micro">05 SOFTWARE CASE FILES + 01 HARDWARE APPENDIX</span>
+          <span class="mono-micro" id="projects-live-count" aria-live="polite">05 SOFTWARE CASE FILES + 01 HARDWARE APPENDIX</span>
         </div>
 
-        <div class="projects-header" data-reveal>
+        <div class="section-head-split" data-reveal>
           <div>
-            <h2 class="section-display" id="projects-title">SELECTED WORK / ENGINEERING CASE FILES</h2>
-            <p class="section-subtitle">Experiments, implementations and systems built while learning by doing.</p>
+            <h2 class="section-display" id="projects-title">ENGINEERING CASE FILES</h2>
+            <p class="section-subtitle">Experiments, first-principles implementations, and systems built while learning by doing.</p>
           </div>
-          <div class="projects-annotation">
-            <svg class="hand-arrow-svg" viewBox="0 0 68 32" fill="none" aria-hidden="true">
-              <path d="M4 26C22 14 42 10 62 12M62 12L54 6M62 12L55 19" stroke="#244D86" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-            <p class="hand-note hand-note--blue">expand any case file for architecture &amp; notes</p>
+          <div class="brutal-callout-sticker">
+            <span class="mono-micro mono-micro--cobalt">INTERACTIVE ARCHIVE</span>
+            <p>Expand any dossier for architecture, pipeline &amp; technical caveats</p>
           </div>
         </div>
 
-        <!-- Category Filter Strip -->
+        <!-- Category Filter Bar -->
         <div class="filter-bar" id="project-filters" role="group" aria-label="Filter software projects"></div>
 
-        <!-- 5 Software Projects (Distinct Editorial Layouts) -->
-        <div class="case-files-archive" id="projects-software-container">
+        <!-- 5 Software Projects (Asymmetric Brutalist Treatments) -->
+        <div class="case-files-archive" id="projects-software-container" data-stagger-grid>
           <!-- Rendered dynamically by js/projects.js from PROJECTS_DATA -->
         </div>
 
-        <!-- Separate Subordinate Hardware Subsection -->
-        <div class="hardware-subsection" id="hardware-notes" aria-labelledby="hardware-title" data-reveal>
-          <div class="hardware-subsection__header">
+        <!-- Separate Subordinate Hardware Appendix (Project 06 Last) -->
+        <div class="hardware-bay" id="hardware-notes" aria-labelledby="hardware-title" data-reveal>
+          <div class="hardware-bay__header">
             <div>
-              <span class="mono-micro mono-micro--blue">APPENDIX A // EMBEDDED LAB BENCH</span>
-              <h3 class="hardware-subsection__title" id="hardware-title">HARDWARE NOTES / EMBEDDED EXPERIMENTS</h3>
+              <span class="brutal-pill brutal-pill--dark">APPENDIX A</span>
+              <h3 class="hardware-bay__title" id="hardware-title">HARDWARE NOTES / EMBEDDED BENCH</h3>
             </div>
-            <span class="mono-micro">FILE 06 // MICROCONTROLLER &amp; CIRCUIT IMPLEMENTATION</span>
+            <span class="mono-micro">FILE 06 // PIC18F452 MICROCONTROLLER &amp; PROTECTION CIRCUIT</span>
           </div>
           <div id="projects-hardware-container">
             <!-- Rendered dynamically by js/projects.js -->
@@ -253,62 +282,61 @@
       </div>
     </section>
 
-    <!-- ==================== ABOUT: OPEN JOURNAL SPREAD (NO SINGLE BOX) ==================== -->
-    <section class="section-block section-block--paper-alt" id="about" aria-labelledby="about-title">
+    <!-- ==================== SECTION 02: ABOUT & OPERATIONS ==================== -->
+    <section class="section-block section-block--alt" id="about" aria-labelledby="about-title">
       <div class="container">
-        <div class="section-folio-bar" data-reveal>
-          <div class="section-folio-bar__left">
+        <div class="section-index-strip" data-reveal>
+          <div class="section-index-strip__left">
             <span class="folio-num">§ 02</span>
-            <span class="mono-label">ABOUT // OPEN FIELD SPREAD</span>
+            <span class="mono-label">ENGINEERING DOSSIER // APPROACH</span>
           </div>
           <span class="mono-micro">B.TECH EEE · NIT CALICUT · 2025–2029</span>
         </div>
 
-        <div class="about-spread" data-reveal>
-          <div class="about-left-col">
-            <span class="hand-note hand-note--red">entry 02.1 — background &amp; approach</span>
+        <div class="about-brutal-grid">
+          <div class="about-sticky-col" data-reveal>
+            <span class="brutal-pill brutal-pill--acid">02.1 // PROFILE SPEC</span>
             <h2 class="section-display section-display--compact" id="about-title">BUILDING FROM FIRST PRINCIPLES.</h2>
 
-            <dl class="dossier-spec-ticket">
+            <dl class="dossier-spec-card">
               <div class="spec-row">
                 <dt class="mono-micro">DEGREE</dt>
-                <dd class="mono-label">B.Tech Electrical &amp; Electronics Eng.</dd>
+                <dd class="spec-val">B.Tech Electrical &amp; Electronics Eng.</dd>
               </div>
               <div class="spec-row">
                 <dt class="mono-micro">INSTITUTE</dt>
-                <dd class="mono-label">National Institute of Technology Calicut</dd>
+                <dd class="spec-val">National Institute of Technology Calicut</dd>
               </div>
               <div class="spec-row">
                 <dt class="mono-micro">COHORT</dt>
-                <dd class="mono-label">2025–2029</dd>
+                <dd class="spec-val">2025–2029</dd>
               </div>
               <div class="spec-row">
                 <dt class="mono-micro">INTERESTS</dt>
-                <dd class="mono-label">AI/ML · Deep Learning · CV · Robotics · Autonomous &amp; Embedded Systems · Software</dd>
+                <dd class="spec-val">AI/ML · Deep Learning · CV · Robotics · Autonomous &amp; Embedded Systems · Software</dd>
               </div>
             </dl>
           </div>
 
-          <div class="about-editorial-col">
-            <div class="editorial-entry">
-              <span class="mono-micro mono-micro--blue">02.A // LEARNING THROUGH IMPLEMENTATION</span>
+          <div class="about-narrative-col" data-stagger-grid>
+            <article class="narrative-slab">
+              <span class="mono-micro mono-micro--cobalt">02.A // OPENING UP THE BLACK BOX</span>
               <p class="lead-copy">
                 As an Electrical and Electronics Engineering undergraduate at the National Institute of Technology Calicut (2025–2029), I approach engineering by opening up the black box: implementing automatic differentiation in pure Python, training convolutional architectures, analyzing real-world session datasets, and wiring microcontroller protection circuits in assembly.
               </p>
-            </div>
+            </article>
 
-            <div class="editorial-entry editorial-entry--offset">
-              <span class="mono-micro mono-micro--blue">02.B // EXPERIMENTATION &amp; FUNDAMENTALS</span>
+            <article class="narrative-slab narrative-slab--vermilion">
+              <span class="mono-micro mono-micro--vermilion">02.B // EXPERIMENTATION OVER ABSTRACTION</span>
               <p class="body-copy">
                 My curiosity spans artificial intelligence, machine learning, deep learning, computer vision, software engineering, embedded systems, robotics, and autonomous systems. Rather than treating theory and code as separate worlds, I learn through deliberate implementation, small controlled experiments, and documenting what breaks under real-world conditions.
               </p>
-            </div>
+            </article>
 
-            <!-- Dedicated Inset Clipping: SOFTWARE MEETS OPERATIONS -->
-            <article class="erp-note-box">
-              <div class="erp-note-box__head">
-                <span class="folio-tag folio-tag--blue">FIELD NOTE 02.C // OPERATIONS</span>
-                <h3 class="erp-note-box__title">SOFTWARE MEETS OPERATIONS</h3>
+            <article class="erp-ops-slab">
+              <div class="erp-ops-slab__head">
+                <span class="brutal-pill brutal-pill--cobalt">FIELD NOTE 02.C</span>
+                <h3 class="erp-ops-slab__title">SOFTWARE MEETS OPERATIONS</h3>
               </div>
               <p>
                 Beyond academic and personal codebases, I have had practical exposure to factory ERP software — working with APIs and seeing firsthand how enterprise software models real operational workflows on a manufacturing floor. Experiencing how software interfaces tie inventory, production tracking, and operational state together deepened my appreciation for reliable systems engineering.
@@ -319,111 +347,111 @@
       </div>
     </section>
 
-    <!-- ==================== SKILLS: TECHNICAL REFERENCE SHEET ==================== -->
+    <!-- ==================== SECTION 03: SKILLS LEDGER ==================== -->
     <section class="section-block" id="skills" aria-labelledby="skills-title">
       <div class="container">
-        <div class="section-folio-bar" data-reveal>
-          <div class="section-folio-bar__left">
+        <div class="section-index-strip" data-reveal>
+          <div class="section-index-strip__left">
             <span class="folio-num">§ 03</span>
-            <span class="mono-label">TECHNICAL INDEX // ENGINEERING REFERENCE SHEET</span>
+            <span class="mono-label">TECHNICAL MATRIX // HONEST PROFICIENCY</span>
           </div>
-          <span class="mono-micro">HONEST PROFICIENCY LABELS · ZERO PROGRESS BARS</span>
+          <span class="mono-micro">ZERO FAKE PERCENTAGES · CLICK ANY ENTRY FOR PROOF</span>
         </div>
 
-        <div class="skills-head-row" data-reveal>
+        <div class="section-head-split" data-reveal>
           <div>
             <h2 class="section-display" id="skills-title">SKILLS &amp; TECHNICAL REFERENCE</h2>
-            <p class="section-subtitle">Categorized by domain and tagged with honest experience levels — click any entry to inspect supporting context.</p>
+            <p class="section-subtitle">Grouped by domain and marked by honest engineering stage — select any skill row to inspect concrete project context.</p>
           </div>
           <div class="filter-bar" id="skill-filters" role="group" aria-label="Filter skills by proficiency stage"></div>
         </div>
 
         <div class="skills-ledger" id="skills-grid" data-reveal>
-          <!-- Categorized 5-band technical reference sheet rendered by js/skills.js -->
+          <!-- Rendered by js/skills.js -->
         </div>
 
         <div class="skill-inspector" id="skill-inspector" aria-live="polite" data-reveal>
-          <!-- Selected skill detail rendered dynamically -->
+          <!-- Selected skill context rendered by js/skills.js -->
         </div>
       </div>
     </section>
 
-    <!-- ==================== MILESTONES & TIMELINE ==================== -->
-    <section class="section-block section-block--paper-alt" id="milestones" aria-labelledby="milestones-title">
+    <!-- ==================== SECTION 04: MILESTONES ==================== -->
+    <section class="section-block section-block--alt" id="milestones" aria-labelledby="milestones-title">
       <div class="container">
-        <div class="section-folio-bar" data-reveal>
-          <div class="section-folio-bar__left">
+        <div class="section-index-strip" data-reveal>
+          <div class="section-index-strip__left">
             <span class="folio-num">§ 04</span>
-            <span class="mono-label">MILESTONES // CHRONOLOGICAL LOG</span>
+            <span class="mono-label">CHECKPOINTS // HACKATHONS &amp; WORKSHOPS</span>
           </div>
           <span class="mono-micro">2025 — 2026</span>
         </div>
 
-        <div class="milestones-layout" data-reveal>
-          <div class="milestones-intro">
-            <span class="hand-note hand-note--red">documented checkpoints</span>
+        <div class="milestones-layout">
+          <div class="milestones-intro" data-reveal>
+            <span class="brutal-pill brutal-pill--acid">CHRONOLOGY</span>
             <h2 class="section-display section-display--compact" id="milestones-title">HACKATHONS &amp; WORKSHOPS</h2>
-            <p class="body-copy">Recorded participation, qualifiers, and technical workshops along the learning curve.</p>
+            <p class="body-copy">Recorded qualifiers, collaborative builds, and workshops along the learning curve.</p>
           </div>
 
-          <ol class="editorial-timeline" id="milestones-timeline">
-            <!-- Rendered dynamically by js/main.js from MILESTONES_DATA -->
+          <ol class="brutal-timeline" id="milestones-timeline" data-stagger-grid>
+            <!-- Rendered by js/main.js -->
           </ol>
         </div>
       </div>
     </section>
 
-    <!-- ==================== CURRENTLY LEARNING ==================== -->
+    <!-- ==================== SECTION 05: CURRENTLY EXPLORING ==================== -->
     <section class="section-block" id="learning" aria-labelledby="learning-title">
       <div class="container">
-        <div class="section-folio-bar" data-reveal>
-          <div class="section-folio-bar__left">
+        <div class="section-index-strip" data-reveal>
+          <div class="section-index-strip__left">
             <span class="folio-num">§ 05</span>
-            <span class="mono-label">EVOLVING RECORD // STUDY LOG</span>
+            <span class="mono-label">OPEN NOTEBOOK // ACTIVE STUDY LOG</span>
           </div>
           <span class="mono-micro">ACTIVE &amp; PLANNED DIRECTIONS</span>
         </div>
 
-        <div class="learning-head" data-reveal>
-          <h2 class="section-display" id="learning-title">OPEN NOTEBOOK / CURRENTLY EXPLORING</h2>
-          <span class="hand-note hand-note--blue">living study log — updated as concepts click</span>
+        <div class="section-head-split" data-reveal>
+          <h2 class="section-display" id="learning-title">CURRENTLY EXPLORING</h2>
+          <span class="brutal-pill brutal-pill--cobalt">LIVING LOG // UPDATED AS CONCEPTS CLICK</span>
         </div>
 
-        <div class="learning-notebook-grid" id="learning-grid" data-reveal>
-          <!-- Rendered dynamically by js/main.js from LEARNING_DATA -->
+        <div class="learning-brutal-grid" id="learning-grid" data-stagger-grid>
+          <!-- Rendered by js/main.js -->
         </div>
       </div>
     </section>
 
-    <!-- ==================== CONTACT & TECHNICAL PROFILES ==================== -->
-    <section class="section-block section-block--charcoal contact-section" id="contact" aria-labelledby="contact-title">
+    <!-- ==================== SECTION 06: STARK OBSIDIAN CONTACT ==================== -->
+    <section class="section-block section-block--obsidian contact-section" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <div class="section-folio-bar section-folio-bar--dark" data-reveal>
-          <div class="section-folio-bar__left">
-            <span class="folio-num folio-num--red">§ 06</span>
-            <span class="mono-label mono-label--light">FINAL FOLIO // TECHNICAL PROFILES</span>
+        <div class="section-index-strip section-index-strip--dark" data-reveal>
+          <div class="section-index-strip__left">
+            <span class="folio-num folio-num--acid">§ 06</span>
+            <span class="mono-label mono-label--light">TERMINAL FOLIO // PROFILES &amp; CONTACT</span>
           </div>
           <span class="mono-micro">OPEN TO CONVERSATIONS &amp; COLLABORATIONS</span>
         </div>
 
-        <div class="contact-journal-grid reg-frame reg-frame--dark" data-reveal>
+        <div class="contact-monolith reg-frame reg-frame--dark" data-reveal>
           <span class="reg-mark reg-mark--tl" aria-hidden="true">+</span>
           <span class="reg-mark reg-mark--tr" aria-hidden="true">+</span>
           <span class="reg-mark reg-mark--bl" aria-hidden="true">+</span>
           <span class="reg-mark reg-mark--br" aria-hidden="true">+</span>
 
           <div class="contact-statement">
-            <span class="hand-note hand-note--light">field notes · end of vol. 001</span>
-            <h2 class="contact-closing-line" id="contact-title">THE NOTEBOOK IS STILL OPEN<span class="signal-dot-char">.</span></h2>
+            <span class="brutal-pill brutal-pill--acid">END OF VOL. 001</span>
+            <h2 class="contact-closing-line" id="contact-title">THE NOTEBOOK IS STILL OPEN<span class="vermilion-dot">.</span></h2>
             <p class="contact-copy">
               Always glad to talk about machine learning from first principles, computer vision, software systems, hackathons, or embedded electronics. Find my repositories, notebooks, and problem-solving profiles across the links here.
             </p>
             <div class="contact-cta-wrap">
-              <a href="https://github.com/PROFFESOR07" target="_blank" rel="noopener noreferrer" class="btn btn--primary" data-cursor="GITHUB">
-                <span>Browse Repositories on GitHub</span>
+              <a href="https://github.com/PROFFESOR07" target="_blank" rel="noopener noreferrer" class="btn btn--acid" data-magnetic data-cursor="GITHUB">
+                <span>Browse GitHub</span>
                 <span aria-hidden="true">↗</span>
               </a>
-              <a href="https://www.linkedin.com/in/pranjal2612" target="_blank" rel="noopener noreferrer" class="btn btn--dark-outline" data-cursor="LINKEDIN">
+              <a href="https://www.linkedin.com/in/pranjal2612" target="_blank" rel="noopener noreferrer" class="btn btn--dark-outline" data-magnetic data-cursor="LINKEDIN">
                 <span>Connect on LinkedIn ↗</span>
               </a>
             </div>
@@ -431,31 +459,31 @@
 
           <nav class="profiles-ledger" aria-label="Technical and social profiles">
             <ul class="profiles-list" id="profiles-list">
-              <!-- Rendered dynamically from PROFILES_DATA in js/main.js -->
+              <!-- Rendered by js/main.js -->
             </ul>
           </nav>
         </div>
 
-        <footer class="journal-footer">
-          <div class="journal-footer__left">
-            <span class="mono-micro">PRANJAL® — FIELD NOTES / ENGINEERING JOURNAL</span>
+        <footer class="brutal-footer">
+          <div class="brutal-footer__left">
+            <span class="mono-micro">PRANJAL® — ENGINEERING LAB / FIELD NOTES</span>
             <span class="mono-micro">NIT CALICUT · B.TECH EEE (2025–2029)</span>
           </div>
-          <div class="journal-footer__right">
+          <div class="brutal-footer__right">
             <span class="mono-micro">A WORK IN PROGRESS. BY DESIGN.</span>
-            <a href="#hero" class="back-top-link" data-cursor="COVER">RETURN TO COVER ↑</a>
+            <a href="#hero" class="back-top-link" data-cursor="TOP">RETURN TO TOP ↑</a>
           </div>
         </footer>
       </div>
     </section>
   </main>
 
-  <!-- Expandable Project Case File Dialog (Top-Layer <dialog>) -->
+  <!-- Expandable Case File Modal (<dialog> Top Layer) -->
   <dialog class="case-dialog" id="project-modal" aria-labelledby="modal-project-title">
     <div class="case-dialog__inner">
       <div class="case-dialog__header">
         <div>
-          <span class="mono-micro mono-micro--blue" id="modal-project-category">CATEGORY</span>
+          <span class="mono-micro mono-micro--cobalt" id="modal-project-category">CATEGORY</span>
           <h3 class="case-dialog__title" id="modal-project-title">PROJECT TITLE</h3>
         </div>
         <button type="button" class="case-dialog__close" id="modal-close-btn" aria-label="Close case file">CLOSE [×]</button>
@@ -465,28 +493,30 @@
 
       <div class="case-dialog__body">
         <p class="lead-copy" id="modal-project-desc"></p>
-
         <div class="case-dialog__columns">
           <div class="case-dialog__panel">
-            <span class="mono-micro mono-micro--red">PROBLEM &amp; APPROACH</span>
+            <span class="mono-micro mono-micro--cobalt">PROBLEM &amp; APPROACH</span>
             <p id="modal-project-approach"></p>
           </div>
           <div class="case-dialog__panel">
-            <span class="mono-micro mono-micro--blue">IMPLEMENTATION &amp; LIMITATIONS</span>
+            <span class="mono-micro mono-micro--vermilion">TECHNICAL CAVEATS &amp; SCOPE</span>
             <p id="modal-project-limitations"></p>
           </div>
         </div>
-
-        <div class="case-dialog__pipeline" id="modal-project-pipeline"></div>
+        <div id="modal-project-pipeline"></div>
         <div class="case-dialog__stack" id="modal-project-stack"></div>
-        <div class="case-dialog__footer" id="modal-project-links"></div>
       </div>
+
+      <div class="case-dialog__footer" id="modal-project-links"></div>
     </div>
   </dialog>
 
-  <script src="./js/projects.js?v=20261130-3"></script>
-  <script src="./js/skills.js?v=20261130-3"></script>
-  <script src="./js/interactions.js?v=20261130-3"></script>
-  <script src="./js/main.js?v=20261130-3"></script>
+  <!-- GSAP Motion Engine + ScrollTrigger (Progressive Enhancement; Content stays readable if offline) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="./js/projects.js" defer></script>
+  <script src="./js/skills.js" defer></script>
+  <script src="./js/interactions.js" defer></script>
+  <script src="./js/main.js" defer></script>
 </body>
 </html>
