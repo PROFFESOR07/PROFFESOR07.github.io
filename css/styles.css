@@ -16,6 +16,9 @@
   --muted: #92908A;
 
   --signal-red: #D52B27;
+  --signal-red-ink: #B4211D;
+  --signal-red-light: #F06560;
+  --ink-on-accent: #FFFFFF;
   --blueprint-blue: #244D86;
   --blueprint-tint: rgba(36, 77, 134, 0.065);
   --red-tint: rgba(213, 43, 39, 0.075);
@@ -101,8 +104,21 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--signal-red);
-  outline-offset: 2px;
+  outline: 2px solid var(--signal-red-ink);
+  outline-offset: 3px;
+}
+
+.btn--primary:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.section-block--charcoal :focus-visible,
+.case-file--dataviz :focus-visible,
+.mobile-drawer :focus-visible,
+.journal-collage :focus-visible {
+  outline: 2px solid var(--bg-paper);
+  outline-offset: 3px;
 }
 
 .skip-link {
@@ -152,7 +168,14 @@ a {
 
 .mono-label--red,
 .mono-micro--red {
-  color: var(--signal-red);
+  color: var(--signal-red-ink);
+}
+
+.section-block--charcoal .mono-label--red,
+.section-block--charcoal .mono-micro--red,
+.mobile-drawer .mono-label--red,
+.mobile-drawer .mono-micro--red {
+  color: var(--signal-red-light);
 }
 
 .mono-label--blue,
@@ -179,7 +202,7 @@ a {
 }
 
 .hand-note--red {
-  color: var(--signal-red);
+  color: var(--signal-red-ink);
 }
 
 .hand-note--blue {
@@ -240,13 +263,13 @@ a {
 
 .folio-tag--red {
   background: var(--signal-red);
-  color: var(--bg-paper);
+  color: var(--ink-on-accent);
   border-color: var(--signal-red);
 }
 
 .folio-tag--blue {
   background: var(--blueprint-blue);
-  color: var(--bg-paper);
+  color: var(--ink-on-accent);
   border-color: var(--blueprint-blue);
 }
 
@@ -316,13 +339,14 @@ a {
 
 .btn--primary {
   background: var(--signal-red);
-  color: var(--bg-paper);
+  color: var(--ink-on-accent);
   border-color: var(--border-ink);
   box-shadow: 4px 4px 0 var(--ink);
 }
 
 .btn--primary:hover {
   background: var(--bg-charcoal);
+  color: var(--bg-paper);
   transform: translate(-2px, -2px);
   box-shadow: 6px 6px 0 var(--signal-red);
 }
@@ -335,7 +359,7 @@ a {
 
 .btn--blue {
   background: var(--blueprint-blue);
-  color: var(--bg-paper);
+  color: var(--ink-on-accent);
   border-color: var(--blueprint-blue);
 }
 
@@ -399,7 +423,7 @@ a {
 }
 
 .brand-mark__reg {
-  color: var(--signal-red);
+  color: var(--signal-red-ink);
   font-size: 0.72em;
   vertical-align: super;
 }
@@ -426,7 +450,10 @@ a {
 
 .nav-link {
   position: relative;
-  padding: 6px 2px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 4px;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 500;
@@ -451,7 +478,7 @@ a {
 .nav-link:hover,
 .nav-link.is-active,
 .nav-link--accent {
-  color: var(--signal-red);
+  color: var(--signal-red-ink);
 }
 
 .nav-link:hover::after,
@@ -557,7 +584,7 @@ a {
 }
 
 .mobile-nav-link:hover {
-  color: var(--signal-red);
+  color: var(--signal-red-light);
 }
 
 .mobile-drawer__footer {
@@ -668,20 +695,20 @@ a {
 
 .hero-tagline em {
   font-style: italic;
-  color: var(--signal-red);
+  color: var(--signal-red-ink);
 }
 
 .circled-phrase {
   position: relative;
   display: inline-block;
-  padding-inline: 8px;
+  padding-inline: 10px;
 }
 
 .hand-circle-svg {
   position: absolute;
-  inset: -8px -10px -10px -8px;
-  width: calc(100% + 18px);
-  height: calc(100% + 18px);
+  inset: -7px -12px -9px -10px;
+  width: calc(100% + 22px);
+  height: calc(100% + 16px);
   pointer-events: none;
 }
 
@@ -727,7 +754,8 @@ a {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 10px;
+  min-height: 44px;
+  padding: 8px 12px;
   background: var(--bg-paper);
   border: 1px solid var(--border-rule);
   font-family: var(--font-mono);
@@ -737,7 +765,7 @@ a {
 }
 
 .interest-chip span {
-  color: var(--signal-red);
+  color: var(--signal-red-ink);
   font-weight: 600;
 }
 
@@ -796,8 +824,8 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 36px;
-  padding: 5px 10px;
+  min-height: 44px;
+  padding: 6px 12px;
   background: var(--bg-charcoal-deep);
   border: 1px solid var(--border-dark);
   color: var(--bg-paper);
@@ -942,8 +970,8 @@ a {
 }
 
 .filter-btn {
-  min-height: 40px;
-  padding: 7px 13px;
+  min-height: 44px;
+  padding: 8px 14px;
   background: var(--bg-sheet);
   border: 1px solid var(--border-ink);
   font-family: var(--font-mono);
@@ -1081,7 +1109,7 @@ a {
   font-family: var(--font-display);
   font-size: 1.85rem;
   line-height: 1;
-  color: var(--signal-red);
+  color: var(--signal-red-light);
 }
 
 /* 05: Judicial Case Scheduler — Blueprint Architecture Sheet */
@@ -1182,7 +1210,11 @@ a {
 .pipeline-arrow {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: var(--signal-red);
+  color: var(--signal-red-ink);
+}
+
+.case-file--dataviz .pipeline-arrow {
+  color: var(--signal-red-light);
 }
 
 .stack-list {
@@ -1500,7 +1532,7 @@ a {
 
 .prof-tag--implemented { color: var(--blueprint-blue); }
 .prof-tag--working { color: var(--ink-secondary); }
-.prof-tag--exploring { color: var(--signal-red); }
+.prof-tag--exploring { color: var(--signal-red-ink); }
 .prof-tag--planned { color: var(--ink-muted); }
 
 .skill-row-btn.is-selected .prof-tag {
@@ -1731,7 +1763,7 @@ a {
 .profile-link__arrow {
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: var(--signal-red);
+  color: var(--signal-red-light);
   flex-shrink: 0;
 }
 
@@ -1755,9 +1787,12 @@ a {
 }
 
 .back-top-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: var(--signal-red);
+  color: var(--signal-red-light);
   text-decoration: none;
 }
 
@@ -1771,6 +1806,7 @@ a {
   color: var(--ink);
   box-shadow: 8px 8px 0 var(--ink);
   overflow: auto;
+  overscroll-behavior: contain;
 }
 
 .case-dialog__inner {
@@ -1796,7 +1832,7 @@ a {
 }
 
 .case-dialog__close {
-  min-height: 40px;
+  min-height: 44px;
   padding: 8px 14px;
   background: var(--bg-charcoal);
   color: var(--bg-paper);
@@ -2020,7 +2056,7 @@ a {
   }
 
   .case-file--notebook {
-    padding-left: 36px;
+    padding-left: 42px;
   }
 
   .editorial-entry--offset {

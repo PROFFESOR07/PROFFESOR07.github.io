@@ -371,6 +371,7 @@ function renderProjects(softwareContainer, hardwareContainer, filterEl) {
 
     const inlinePanel = document.createElement('div');
     inlinePanel.className = 'case-inline-panel';
+    inlinePanel.id = `case-inline-${project.id}`;
     inlinePanel.hidden = true;
     inlinePanel.innerHTML = `<span class="mono-micro ${variant === 'dataviz' ? '' : 'mono-micro--blue'}">PROBLEM &amp; APPROACH</span><p>${project.problemAndApproach}</p>`;
 
@@ -378,6 +379,7 @@ function renderProjects(softwareContainer, hardwareContainer, filterEl) {
     inlineToggleBtn.type = 'button';
     inlineToggleBtn.className = `btn ${variant === 'dataviz' ? 'btn--dark-outline' : 'btn--outline'}`;
     inlineToggleBtn.setAttribute('aria-expanded', 'false');
+    inlineToggleBtn.setAttribute('aria-controls', inlinePanel.id);
     inlineToggleBtn.textContent = 'Notes +';
     inlineToggleBtn.addEventListener('click', () => {
       const nextOpen = inlinePanel.hidden;
@@ -608,6 +610,7 @@ function openProjectModal(project) {
     linksSlot.appendChild(note);
   }
 
+  modal.scrollTop = 0;
   modal.showModal();
 }
 

@@ -140,6 +140,9 @@ function initMobileDrawer() {
   const drawer = document.getElementById('mobile-drawer');
   if (!toggleBtn || !closeBtn || !drawer) return;
 
+  const getFocusable = () =>
+    Array.from(drawer.querySelectorAll('a[href], button:not([disabled])'));
+
   const open = () => {
     drawer.hidden = false;
     toggleBtn.setAttribute('aria-expanded', 'true');
@@ -166,7 +169,24 @@ function initMobileDrawer() {
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !drawer.hidden) close();
+    if (drawer.hidden) return;
+    if (e.key === 'Escape') {
+      close();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const items = getFocusable();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
   });
 }
 
@@ -180,6 +200,22 @@ function initJournalCollageCanvas() {
 
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
+
+  const LOGICAL_W = 540;
+  const LOGICAL_H = 360;
+  const applyCanvasDpr = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (canvas.width !== LOGICAL_W * dpr || canvas.height !== LOGICAL_H * dpr) {
+      canvas.width = LOGICAL_W * dpr;
+      canvas.height = LOGICAL_H * dpr;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  applyCanvasDpr();
+  window.addEventListener('resize', () => {
+    applyCanvasDpr();
+    if (paused) draw();
+  }, { passive: true });
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let paused = reduced;
@@ -201,8 +237,8 @@ function initJournalCollageCanvas() {
   syncControl();
 
   const draw = () => {
-    const w = canvas.width;
-    const h = canvas.height;
+    const w = LOGICAL_W;
+    const h = LOGICAL_H;
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = '#191918';
     ctx.fillRect(0, 0, w, h);
